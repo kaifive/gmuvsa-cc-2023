@@ -14,8 +14,8 @@ export function Watch() {
     <Section
       id="watch"
       eyebrow="The Archive"
-      heading="Every Scene, Every Dance"
-      className="bg-void-2/85"
+      heading="Every Scene, Every Performance"
+      className="bg-void-2"
     >
       <div className="mx-auto max-w-3xl">
         <Link

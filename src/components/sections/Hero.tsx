@@ -21,10 +21,6 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="mb-8 text-xs font-medium uppercase tracking-[0.4em] text-silver">
-            {siteConfig.tagline}
-          </p>
-
           {/* Logo as H1 — sr-only text keeps it SEO-equivalent to real heading */}
           <h1>
             <span className="sr-only">{siteConfig.title}</span>

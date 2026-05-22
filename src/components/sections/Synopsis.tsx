@@ -6,7 +6,7 @@ import { synopsis } from "@/lib/show-config";
 
 export function Synopsis() {
   return (
-    <Section id="synopsis" eyebrow="The Story" heading={synopsis.heading}>
+    <Section id="synopsis" eyebrow="The Story" heading="Synopsis">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
