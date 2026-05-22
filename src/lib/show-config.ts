@@ -93,13 +93,13 @@ export const sponsors: {
   ],
   gold: [
     { name: "Asian American Community Center (AACC)", url: null, logo: null },
+    { name: "Asian & Pacific Islander American Vote (APIAVote)", url: null, logo: null },
   ],
   silver: [
     { name: "Eden Center", url: null, logo: null },
     { name: "Noval DC", url: null, logo: null },
     { name: "Drunk Fruit", url: null, logo: null },
     { name: "Len V. Tran", url: null, logo: null },
-    { name: "Asian & Pacific Islander American Vote (APIAVote)", url: null, logo: null },
   ],
 };
 
