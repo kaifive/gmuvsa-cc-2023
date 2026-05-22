@@ -117,6 +117,24 @@ body {
   border-radius: 4px;
 }
 
+/* Incense-wisp keyframe — used by SmokeBackground.tsx */
+@keyframes rise {
+  0% {
+    transform: translateY(40vh);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--wisp-peak, 0.4);
+  }
+  82% {
+    opacity: var(--wisp-peak, 0.4);
+  }
+  100% {
+    transform: translateY(-130vh);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

@@ -8,6 +8,7 @@ export function Acknowledgments() {
       id="acknowledgments"
       eyebrow="In Gratitude"
       heading="Special Thanks"
+      className="bg-void-2/85"
     >
       <ul className="mx-auto grid max-w-3xl grid-cols-1 gap-3">
         {acknowledgments.map((line, i) => (

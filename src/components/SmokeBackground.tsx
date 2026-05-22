@@ -3,81 +3,59 @@
 import { useScroll, useTransform, motion } from "framer-motion";
 
 /**
- * Fixed full-viewport smoke layer that drifts with page scroll. Two layers at
- * different speeds give a parallax sense of depth. The smoke itself is an SVG
- * fractal-noise filter — rasterized once by the browser then transformed via
- * CSS, so the scroll handler stays cheap.
+ * Fixed full-viewport layer of incense-style wisps. Each wisp is a soft
+ * vertical gradient column that continuously rises from below the viewport
+ * to above it via a CSS keyframe animation. Scroll progress adds a Y boost
+ * so the wisps appear to lift faster as the visitor moves through the page —
+ * the page itself feels like it's tied together by the rising smoke.
+ *
+ * Section backgrounds sit on top of this layer at ~85% opacity, so the
+ * wisps stay visible through every section as a quiet connecting thread.
  */
+
+// Fixed (non-random) values so SSR + hydration match.
+const wisps = [
+  { left: 6,  width: 90,  delay: 0,    duration: 26, peak: 0.35 },
+  { left: 18, width: 70,  delay: -9,   duration: 22, peak: 0.45 },
+  { left: 30, width: 110, delay: -16,  duration: 30, peak: 0.30 },
+  { left: 44, width: 80,  delay: -4,   duration: 24, peak: 0.50 },
+  { left: 56, width: 95,  delay: -12,  duration: 28, peak: 0.35 },
+  { left: 68, width: 75,  delay: -20,  duration: 23, peak: 0.45 },
+  { left: 80, width: 100, delay: -7,   duration: 27, peak: 0.32 },
+  { left: 92, width: 70,  delay: -15,  duration: 21, peak: 0.42 },
+];
+
 export function SmokeBackground() {
   const { scrollYProgress } = useScroll();
-  const yFar = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const yNear = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const opacityNear = useTransform(scrollYProgress, [0, 0.4, 1], [0.32, 0.42, 0.36]);
+  // Boost: as page scrolls top→bottom, all wisps lift an extra 60vh
+  const yBoost = useTransform(scrollYProgress, [0, 1], ["0vh", "-60vh"]);
 
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Base flat void so the smoke has something to sit on */}
+      {/* Base void color */}
       <div className="absolute inset-0 bg-void" />
 
-      {/* Far layer — slow, dim, broader wisps */}
-      <motion.div
-        style={{ y: yFar }}
-        className="absolute -inset-y-[20%] inset-x-0 opacity-25"
-      >
-        <SmokeSVG seed={3} baseFrequency="0.005 0.009" blur={32} />
-      </motion.div>
-
-      {/* Near layer — faster, slightly brighter, finer wisps */}
-      <motion.div
-        style={{ y: yNear, opacity: opacityNear }}
-        className="absolute -inset-y-[25%] inset-x-0"
-      >
-        <SmokeSVG seed={7} baseFrequency="0.009 0.014" blur={22} />
+      {/* Scroll-boosted wrapper — pushes every wisp further up as page scrolls */}
+      <motion.div style={{ y: yBoost }} className="absolute inset-0">
+        {wisps.map((w, i) => (
+          <div
+            key={i}
+            style={{
+              left: `${w.left}%`,
+              width: `${w.width}px`,
+              animation: `rise ${w.duration}s linear infinite`,
+              animationDelay: `${w.delay}s`,
+              ["--wisp-peak" as string]: w.peak,
+            }}
+            className="absolute bottom-0 h-[100vh] blur-2xl"
+          >
+            <div className="h-full w-full bg-[linear-gradient(to_top,rgba(236,230,211,0)_0%,rgba(236,230,211,0.55)_45%,rgba(236,230,211,0)_100%)]" />
+          </div>
+        ))}
       </motion.div>
     </div>
-  );
-}
-
-function SmokeSVG({
-  seed,
-  baseFrequency,
-  blur,
-}: {
-  seed: number;
-  baseFrequency: string;
-  blur: number;
-}) {
-  const id = `smoke-${seed}`;
-  return (
-    <svg
-      className="h-full w-full"
-      preserveAspectRatio="xMidYMid slice"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <filter id={id} x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency={baseFrequency}
-            numOctaves="3"
-            seed={seed}
-          />
-          <feGaussianBlur stdDeviation={blur} />
-          {/* Tint toward cool silver-white, cap alpha so it stays wispy */}
-          <feColorMatrix
-            values="
-              0 0 0 0 0.92
-              0 0 0 0 0.96
-              0 0 0 0 1
-              0 0 0 0.55 0
-            "
-          />
-        </filter>
-      </defs>
-      <rect width="100%" height="100%" filter={`url(#${id})`} />
-    </svg>
   );
 }

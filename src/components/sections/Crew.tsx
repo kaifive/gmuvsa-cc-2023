@@ -7,6 +7,7 @@ export function Crew() {
       id="crew"
       eyebrow="Behind the Curtain"
       heading="Production Team"
+      className="bg-void-2/85"
     >
       <dl className="mx-auto grid max-w-3xl grid-cols-1 gap-x-12 gap-y-5 sm:grid-cols-2">
         {crew.map((person, i) => (
