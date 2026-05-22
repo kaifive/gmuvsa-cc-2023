@@ -2,7 +2,6 @@ import { Nav } from "@/components/Nav";
 import { StructuredData } from "@/components/StructuredData";
 import { Hero } from "@/components/sections/Hero";
 import { Synopsis } from "@/components/sections/Synopsis";
-import { Watch } from "@/components/sections/Watch";
 import { Cast } from "@/components/sections/Cast";
 import { Sponsors } from "@/components/sections/Sponsors";
 import { Acknowledgments } from "@/components/sections/Acknowledgments";
@@ -16,7 +15,6 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Synopsis />
-        <Watch />
         <Cast />
         <Sponsors />
         <Acknowledgments />

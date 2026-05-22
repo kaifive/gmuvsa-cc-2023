@@ -36,14 +36,6 @@ export const videos = {
     id: "V5Iw1Mx7ovI" as string | null,
     title: "Full Performance",
   },
-  /**
-   * Individual performance clips — displayed on the /performances page.
-   * Each entry: { id: YouTube video ID, title, performer (optional) }
-   */
-  clips: [
-    // TODO: paste performance clips here as you upload them.
-    // { id: "abc123", title: "Opening Number", performer: "Full Cast" },
-  ] as Array<{ id: string; title: string; performer?: string }>,
 } as const;
 
 export type CastMember = {
@@ -100,13 +92,14 @@ export const sponsors: {
     { name: "Dupont Central Jewelry", url: null, logo: null },
   ],
   gold: [
-    { name: "Asian American Community Center", url: null, logo: null },
+    { name: "Asian American Community Center (AACC)", url: null, logo: null },
   ],
   silver: [
     { name: "Eden Center", url: null, logo: null },
     { name: "Noval DC", url: null, logo: null },
     { name: "Drunk Fruit", url: null, logo: null },
     { name: "Len V. Tran", url: null, logo: null },
+    { name: "Asian & Pacific Islander American Vote (APIAVote)", url: null, logo: null },
   ],
 };
 
