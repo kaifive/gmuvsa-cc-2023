@@ -18,6 +18,8 @@ export const siteConfig = {
   venue: "W.T. Woodson High School",
   venueCity: "Fairfax, VA",
   posterPath: "/poster.png",
+  eventbriteUrl:
+    "https://www.eventbrite.com/e/grown-up-ky-uc-vinh-cuu-gmuvsa-2023-culture-show-registration-514974792467",
 } as const;
 
 export const synopsis = {

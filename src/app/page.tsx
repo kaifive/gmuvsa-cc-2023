@@ -6,7 +6,6 @@ import { Watch } from "@/components/sections/Watch";
 import { Cast } from "@/components/sections/Cast";
 import { Sponsors } from "@/components/sections/Sponsors";
 import { Acknowledgments } from "@/components/sections/Acknowledgments";
-import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
         <Cast />
         <Sponsors />
         <Acknowledgments />
-        <Contact />
       </main>
       <Footer />
     </>

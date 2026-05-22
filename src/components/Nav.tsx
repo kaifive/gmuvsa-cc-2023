@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Ticket } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { siteConfig } from "@/lib/show-config";
 
 const links = [
   { href: "/#synopsis", label: "Story" },
   { href: "/performances", label: "Watch" },
   { href: "/#cast", label: "Cast" },
   { href: "/#sponsors", label: "Sponsors" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function Nav() {
@@ -31,7 +32,7 @@ export function Nav() {
           : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6">
         <Link
           href="/"
           className="block cursor-pointer transition hover:opacity-80"
@@ -44,18 +45,29 @@ export function Nav() {
             className="h-9 w-auto sm:h-10"
           />
         </Link>
-        <ul className="hidden items-center gap-7 text-sm text-silver md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link
-                href={l.href}
-                className="cursor-pointer transition hover:text-bone hover:[text-shadow:0_0_12px_rgba(91,160,217,0.6)]"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-7">
+          <ul className="hidden items-center gap-7 text-sm text-silver md:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="cursor-pointer transition hover:text-bone hover:[text-shadow:0_0_12px_rgba(91,160,217,0.6)]"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={siteConfig.eventbriteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-bone px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-void shadow-[0_0_30px_-8px_rgba(212,207,196,0.5)] transition hover:bg-mist"
+          >
+            <Ticket className="h-4 w-4 transition group-hover:scale-110" />
+            Get Tickets
+          </a>
+        </div>
       </div>
     </nav>
   );
