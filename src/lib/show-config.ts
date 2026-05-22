@@ -28,11 +28,11 @@ export const synopsis = {
 
 export const videos = {
   trailer: {
-    id: null as string | null, // TODO: YouTube ID for the trailer
+    id: "idD1DCLmpI8" as string | null,
     title: "Official Trailer",
   },
   fullShow: {
-    id: null as string | null, // TODO: YouTube ID for the full recording
+    id: "V5Iw1Mx7ovI" as string | null,
     title: "Full Performance",
   },
   /**
@@ -48,22 +48,18 @@ export const videos = {
 export type CastMember = {
   actor: string;
   character: string;
-  /**
-   * Path under /public to the actor's bio PDF or image. Drop PDFs in
-   * public/cast/ — the Cast component renders a "View Bio" link when set.
-   * Once converted to JPG/PNG, also works as an inline preview.
-   */
+  /** Path under /public to the character's poster image (inline on the card). */
   bio: string | null;
 };
 
-/** Lead cast — gets large cards, headshot space, and bio links. */
+/** Lead cast — large cards with the character poster inline. */
 export const mainCast: CastMember[] = [
-  { actor: "Alexander Nguyen", character: "Russell Nguyen", bio: null /* TODO: /cast/alexander-nguyen.pdf */ },
-  { actor: "Courtney Le", character: "Boo Vu", bio: null /* TODO: /cast/courtney-le.pdf */ },
-  { actor: "Sophia Nguyen", character: "Raya Tran", bio: null /* TODO: /cast/sophia-nguyen.pdf */ },
-  { actor: "Cece Doan-Ha", character: "Darla", bio: null /* TODO: /cast/cece-doan-ha.pdf */ },
-  { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: null /* TODO: /cast/dylan-dasig.pdf */ },
-  { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: null /* TODO: /cast/shaq-tantu.pdf */ },
+  { actor: "Alexander Nguyen", character: "Russell Nguyen", bio: "/cast/russell poster-1.png" },
+  { actor: "Courtney Le", character: "Boo Vu", bio: "/cast/boo poster-1.png" },
+  { actor: "Sophia Nguyen", character: "Raya Tran", bio: "/cast/RAYA POSTER-1.png" },
+  { actor: "Cece Doan-Ha", character: "Darla", bio: "/cast/darla poster-1.png" },
+  { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: "/cast/dylan poster-1.png" },
+  { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: "/cast/jackjack poster-1.png" },
 ];
 
 /** Supporting cast — compact grid, no bio panel. */

@@ -64,7 +64,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => setOpenModal("trailer")}
-              className="group inline-flex items-center gap-2 rounded-full bg-bone px-7 py-3.5 text-sm font-semibold text-void shadow-[0_0_40px_-8px_rgba(212,207,196,0.6)] transition hover:bg-mist"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-bone px-7 py-3.5 text-sm font-semibold text-void shadow-[0_0_40px_-8px_rgba(212,207,196,0.6)] transition hover:bg-mist"
             >
               <Play className="h-4 w-4 transition group-hover:scale-110" fill="currentColor" />
               Watch the Trailer
@@ -72,7 +72,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => setOpenModal("fullShow")}
-              className="group inline-flex items-center gap-2 rounded-full border border-silver/30 bg-void/40 px-7 py-3.5 text-sm font-semibold text-bone backdrop-blur-sm transition hover:border-jade hover:bg-jade/10"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-silver/30 bg-void/40 px-7 py-3.5 text-sm font-semibold text-bone backdrop-blur-sm transition hover:border-jade hover:bg-jade/10"
             >
               <Film className="h-4 w-4 transition group-hover:scale-110" />
               Watch the Full Show

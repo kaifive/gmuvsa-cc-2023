@@ -39,7 +39,7 @@ export function VideoModal({ open, onClose, videoId, title }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-void/85 px-4 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-4 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -52,7 +52,7 @@ export function VideoModal({ open, onClose, videoId, title }: Props) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-full border border-silver/20 bg-void-2 p-2 text-silver transition hover:border-mist hover:text-bone"
+            className="cursor-pointer rounded-full border border-silver/20 bg-void-2 p-2 text-silver transition hover:border-mist hover:text-bone"
             aria-label="Close video"
           >
             <X className="h-5 w-5" />
