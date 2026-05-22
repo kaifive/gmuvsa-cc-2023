@@ -103,6 +103,60 @@ export const sponsors: {
   ],
 };
 
+export const schedule: Array<{
+  time: string;
+  title: string;
+  description: string;
+}> = [
+  { time: "2:00 PM", title: "Doors Open to the Public", description: "Come when doors open to participate in our preshow entertainment" },
+  { time: "3:00 PM", title: "Opening Ceremonies", description: "Featuring guest performances and speeches from our officers" },
+  { time: "3:30 PM", title: "Act I & Act II.a", description: "Meet our characters and follow the beginning of an unforgettable journey throughout Vietnam" },
+  { time: "4:30 PM", title: "Intermission", description: "Don't miss a word from our sponsors and participate in our exciting raffles" },
+  { time: "4:50 PM", title: "Act II.b & Act III", description: "Watch as our story unfolds as our characters continue their journey and uncover the truth" },
+  { time: "5:30 PM", title: "Closing Ceremonies", description: "Stay for our curtain call" },
+  { time: "6:00 PM", title: "Doors Close to the Public", description: "Check back later to rewatch our Culture Show recording" },
+];
+
+export const scheduleNote =
+  "Schedule is subject to change. Check back here for the most up to date information.";
+
+export const faqs: Array<{ question: string; answer: string[] }> = [
+  {
+    question: "Who can attend Culture Show?",
+    answer: [
+      "Our show is publicly open! The plot of Grown UP: Ký Ức Vĩnh Cửu, is designed to be enjoyable for people of all ages, genders, and ethnic backgrounds. While a majority of the production will be in English, each scene will be accompanied by a Vietnamese summary that audience members can read to follow along with the show. The production is also open to individuals outside of the Vietnamese-American community who seek to learn more about Vietnamese culture and traditions.",
+    ],
+  },
+  {
+    question: "Do I need to RSVP?",
+    answer: [
+      "Yes, you will need to RSVP in order to attend Culture Show. This will ensure that we have an accurate headcount and can make the necessary preparations for our production. Please make sure to RSVP through our RSVP link as soon as possible, as spots may fill up quickly. Sponsors and special guests will be provided with a promo code in order to have their seats reserved ahead of time.",
+    ],
+  },
+  {
+    question: "How can I support GMUVSA and Culture Show?",
+    answer: [
+      "Attending our Culture Show is the easiest way of supporting GMUVSA and the Culture Show. Be sure to use the RSVP link to reserve your ticket before the show.",
+      "For GMU students and alumni who wish to participate in the show, reach out to our organization for more information. You do not need to be in the Vietnamese Student Association (VSA) to participate in the show.",
+      "For information regarding our sponsorship packages, please contact our Culture Chairs Khai Nguyen & Jen Pham at the following email address: gmuvsa.culturechair@gmail.com.",
+    ],
+  },
+  {
+    question: "Does Culture Show cost money?",
+    answer: [
+      "No! GMUVSA promotes inclusivity by making attendance at Culture Show completely free of charge. Concessions, raffle tickets, and merchandise will be available for sale prior to the show when doors open, as well as during our intermission. All proceeds from sales will be donated to our Collective Philanthropy Project: One Body Village.",
+    ],
+  },
+  {
+    question: "What is the Collective Philanthropy Project?",
+    answer: [
+      "Every academic year, UNAVSA selects a new Collective Philanthropy Project (CPP) for VSAs to dedicate our efforts and funds to. This 2022-2023 academic year will be dedicated to The One Body Village. The mission of the One Body Village is to improve the lives of high-risk and sexually exploited children by giving them shelter, education, medical care, psychological counseling, and vocational training — and to prevent child sexual exploitation by educating and empowering communities to be catalysts for change.",
+      "One Body Village, founded in 1999, is a non-profit organization that aims to rescue, restore, and rebuild the lives of sexually exploited children in Southeast Asia, including Vietnam and Cambodia. Its name was derived from an African proverb, “It takes a village to raise a child” — meaning it takes an entire community of different people interacting with children in order for a child to experience and grow in a safe environment.",
+      "In partnership with One Body Village Canada and One Body Village Vietnam (known as Nhịp Cầu Hạnh Phúc), they deliver programs aimed at rescue, restoration, and prevention of child sexual exploitation. This year, OBV's project is to help the child survivors of sexual abuse and exploitation regain their human dignity, realize their self-worth, and restore their self-esteem through art therapy.",
+    ],
+  },
+];
+
 export const acknowledgments = [
   "W.T. Woodson High School for hosting our stage",
   "GMU VSA alumni who returned to direct, mentor, and choreograph",

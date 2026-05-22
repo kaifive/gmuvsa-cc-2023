@@ -8,7 +8,9 @@ import { siteConfig } from "@/lib/show-config";
 
 const links = [
   { href: "/#synopsis", label: "Story" },
+  { href: "/#schedule", label: "Schedule" },
   { href: "/#cast", label: "Cast" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/#sponsors", label: "Sponsors" },
 ];
 
