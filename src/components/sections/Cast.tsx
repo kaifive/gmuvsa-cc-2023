@@ -44,7 +44,7 @@ export function Cast() {
                 <img
                   src={member.bio}
                   alt={`${member.actor} as ${member.character}`}
-                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
               </button>

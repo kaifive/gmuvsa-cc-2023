@@ -12,19 +12,8 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-screen items-center overflow-hidden bg-mystic-aura grain"
+      className="relative isolate flex min-h-screen items-center overflow-hidden"
     >
-      {/* Poster as faint background watermark */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.18] mix-blend-luminosity"
-        style={{ backgroundImage: `url(${siteConfig.posterPath})` }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void/60 via-void/30 to-void"
-      />
-
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         {/* Left: copy + CTAs */}
         <motion.div
@@ -32,14 +21,19 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.4em] text-silver">
+          <p className="mb-8 text-xs font-medium uppercase tracking-[0.4em] text-silver">
             {siteConfig.tagline}
           </p>
-          <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-            <span className="text-chrome block">{siteConfig.shortTitle}</span>
-            <span className="mt-3 block text-base font-medium uppercase tracking-[0.32em] text-silver-dim sm:text-lg">
-              {siteConfig.subtitle}
-            </span>
+
+          {/* Logo as H1 — sr-only text keeps it SEO-equivalent to real heading */}
+          <h1>
+            <span className="sr-only">{siteConfig.title}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt=""
+              className="block h-auto w-full max-w-[520px]"
+            />
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-relaxed text-parchment/80 sm:text-lg">
@@ -87,7 +81,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-sm md:max-w-none"
         >
-          <div className="absolute -inset-6 -z-10 rounded-2xl bg-gradient-to-br from-mist/30 via-transparent to-jade/30 opacity-70 blur-2xl" />
+          <div className="absolute -inset-6 -z-10 rounded-2xl bg-gradient-to-br from-mist/20 via-transparent to-jade/20 opacity-60 blur-2xl" />
           <div className="overflow-hidden rounded-xl border border-silver/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

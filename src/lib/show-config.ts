@@ -58,8 +58,8 @@ export const mainCast: CastMember[] = [
   { actor: "Courtney Le", character: "Boo Vu", bio: "/cast/boo poster-1.png" },
   { actor: "Sophia Nguyen", character: "Raya Tran", bio: "/cast/RAYA POSTER-1.png" },
   { actor: "Cece Doan-Ha", character: "Darla", bio: "/cast/darla poster-1.png" },
-  { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: "/cast/dylan poster-1.png" },
   { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: "/cast/jackjack poster-1.png" },
+  { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: "/cast/dylan poster-1.png" },
 ];
 
 /** Supporting cast — compact grid, no bio panel. */
@@ -67,7 +67,7 @@ export const sideCast: Array<{ actor: string; character: string }> = [
   { actor: "Guppy Vo", character: "Mr. Fredricksen" },
   { actor: "Justin Dang", character: "Hiro Hamada" },
   { actor: "Darwin Rodriguez", character: "Chief Benja Tran" },
-  { actor: "Jacquelin Vo", character: "Ma Da Spirit I" },
+  { actor: "Jacqueline Vo", character: "Ma Da Spirit I" },
   { actor: "Sammy Nguyen", character: "Ma Da Spirit II" },
   { actor: "Daniel Nguyen", character: "Kim Quy" },
   { actor: "Nathan Luong", character: "Fisherman" },

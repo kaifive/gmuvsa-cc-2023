@@ -15,7 +15,6 @@ export function Watch() {
       id="watch"
       eyebrow="The Archive"
       heading="Every Scene, Every Dance"
-      className="bg-void-2"
     >
       <div className="mx-auto max-w-3xl">
         <Link

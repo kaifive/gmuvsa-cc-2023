@@ -3,6 +3,7 @@ import { Geist, Cinzel } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/lib/show-config";
+import { SmokeBackground } from "@/components/SmokeBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -58,9 +59,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${cinzel.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${cinzel.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col bg-void text-parchment selection:bg-mist/40 selection:text-bone">
+        <SmokeBackground />
         {children}
         <Analytics />
         <SpeedInsights />
