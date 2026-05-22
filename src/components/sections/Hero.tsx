@@ -1,20 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Film, MapPin, Calendar } from "lucide-react";
-import { siteConfig } from "@/lib/show-config";
+import { siteConfig, videos } from "@/lib/show-config";
+import { VideoModal } from "@/components/VideoModal";
 
 export function Hero() {
+  const [openModal, setOpenModal] = useState<null | "trailer" | "fullShow">(null);
+
   return (
     <section
       id="top"
       className="relative isolate flex min-h-screen items-center overflow-hidden bg-mystic-aura grain"
     >
-      {/* Poster as a faint background watermark, far left/right */}
+      {/* Poster as faint background watermark */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.18] mix-blend-luminosity"
-        style={{ backgroundImage: "url(/poster.svg)" }}
+        style={{ backgroundImage: `url(${siteConfig.posterPath})` }}
       />
       <div
         aria-hidden
@@ -22,7 +26,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        {/* Left column: copy + CTAs */}
+        {/* Left: copy + CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -57,24 +61,26 @@ export function Hero() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#watch"
-              className="group inline-flex items-center gap-2 rounded-full bg-bone px-7 py-3.5 text-sm font-semibold text-void shadow-[0_0_40px_-8px_rgba(212,207,196,0.6)] transition hover:bg-mist hover:text-void"
+            <button
+              type="button"
+              onClick={() => setOpenModal("trailer")}
+              className="group inline-flex items-center gap-2 rounded-full bg-bone px-7 py-3.5 text-sm font-semibold text-void shadow-[0_0_40px_-8px_rgba(212,207,196,0.6)] transition hover:bg-mist"
             >
               <Play className="h-4 w-4 transition group-hover:scale-110" fill="currentColor" />
               Watch the Trailer
-            </a>
-            <a
-              href="#watch-full"
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenModal("fullShow")}
               className="group inline-flex items-center gap-2 rounded-full border border-silver/30 bg-void/40 px-7 py-3.5 text-sm font-semibold text-bone backdrop-blur-sm transition hover:border-jade hover:bg-jade/10"
             >
               <Film className="h-4 w-4 transition group-hover:scale-110" />
               Watch the Full Show
-            </a>
+            </button>
           </div>
         </motion.div>
 
-        {/* Right column: poster card */}
+        {/* Right: poster card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -85,7 +91,7 @@ export function Hero() {
           <div className="overflow-hidden rounded-xl border border-silver/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/poster.svg"
+              src={siteConfig.posterPath}
               alt={`Official poster for ${siteConfig.title}`}
               className="block h-auto w-full"
               loading="eager"
@@ -98,6 +104,19 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center">
         <div className="h-10 w-px animate-pulse bg-gradient-to-b from-transparent via-silver to-transparent" />
       </div>
+
+      <VideoModal
+        open={openModal === "trailer"}
+        onClose={() => setOpenModal(null)}
+        videoId={videos.trailer.id}
+        title={videos.trailer.title}
+      />
+      <VideoModal
+        open={openModal === "fullShow"}
+        onClose={() => setOpenModal(null)}
+        videoId={videos.fullShow.id}
+        title={videos.fullShow.title}
+      />
     </section>
   );
 }

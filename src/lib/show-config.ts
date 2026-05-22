@@ -1,7 +1,6 @@
 /**
- * Single source of truth for content. Replace TODO placeholders with real
- * URLs / names / details. Anything below that's not marked TODO is taken from
- * the poster, the synopsis, or established facts about the production.
+ * Single source of truth for site content. Drop YouTube IDs / bio paths into
+ * the TODO slots and the rest of the site picks them up automatically.
  */
 
 export const siteConfig = {
@@ -18,53 +17,67 @@ export const siteConfig = {
   showDateISO: "2023-04-01",
   venue: "W.T. Woodson High School",
   venueCity: "Fairfax, VA",
+  posterPath: "/poster.png",
 } as const;
 
 export const synopsis = {
   heading: "The Story",
-  body: `Occurring in the Pixar Universe, the grown-up versions of Russell and Boo, accompanied by Disney's Raya, embark on a quest to retrieve a mystical set of armor based on Vietnamese mythology — to stop the infamous, and now evil, Jack-Jack from destroying the wilderness.`,
+  body: `Occurring in the Pixar Universe, the Grown UP versions of Russell and Boo, accompanied by Disney's Raya, embark on a quest to assemble a magical set of armor based on Vietnamese folklore to stop Jack-Jack from destroying the wilderness. On their journey throughout Vietnam, they encounter fierce beasts, treacherous traps, and personal hardships — using their wit and will to overcome them. As they travel through notable locations throughout Vietnam, they meet a host of characters, making both allies and enemies, and discover the truth about everlasting memories. Will our trio be able to stay one step ahead of Jack-Jack and his destructive ways, or will their efforts be in vain? Only time will tell in this thrilling adventure filled with magic, mystery, and heart.`,
   pullQuote: "Honor the past. Embrace the present. Shape the future.",
 } as const;
 
-/**
- * YouTube video IDs only (the part after `v=`). The Watch component builds the
- * embed URLs. Leave a value as `null` to render a "coming soon" placeholder.
- */
 export const videos = {
   trailer: {
-    id: null as string | null, // TODO: paste YouTube ID for the trailer
+    id: null as string | null, // TODO: YouTube ID for the trailer
     title: "Official Trailer",
-    duration: null as string | null, // e.g. "1:42" — optional
   },
   fullShow: {
-    id: null as string | null, // TODO: paste YouTube ID for the full recording
+    id: null as string | null, // TODO: YouTube ID for the full recording
     title: "Full Performance",
-    duration: null as string | null,
   },
+  /**
+   * Individual performance clips — displayed on the /performances page.
+   * Each entry: { id: YouTube video ID, title, performer (optional) }
+   */
   clips: [
-    // TODO: fill these with the cropped performance clips
+    // TODO: paste performance clips here as you upload them.
     // { id: "abc123", title: "Opening Number", performer: "Full Cast" },
-    // { id: "def456", title: "Bamboo Forest Fight", performer: "Russell vs. Jack-Jack" },
   ] as Array<{ id: string; title: string; performer?: string }>,
 } as const;
 
-/**
- * Cast in the order they appear on the poster (top row L→R, then bottom L→R).
- * Swap in real names. Add a `role` to describe the character.
- */
-export const cast = [
-  { name: "TODO Cast Name", role: "Raya", note: null as string | null },
-  { name: "TODO Cast Name", role: "Russell", note: null },
-  { name: "TODO Cast Name", role: "Jack-Jack", note: null },
-  { name: "TODO Cast Name", role: "Boo", note: null },
-  { name: "TODO Cast Name", role: "Featured Role", note: null },
-  { name: "TODO Cast Name", role: "Featured Role", note: null },
-] as const;
+export type CastMember = {
+  actor: string;
+  character: string;
+  /**
+   * Path under /public to the actor's bio PDF or image. Drop PDFs in
+   * public/cast/ — the Cast component renders a "View Bio" link when set.
+   * Once converted to JPG/PNG, also works as an inline preview.
+   */
+  bio: string | null;
+};
 
-/**
- * Production team. Trim or expand to match the actual credits page from the
- * playbill. Order: directors first, then department heads.
- */
+/** Lead cast — gets large cards, headshot space, and bio links. */
+export const mainCast: CastMember[] = [
+  { actor: "Alexander Nguyen", character: "Russell Nguyen", bio: null /* TODO: /cast/alexander-nguyen.pdf */ },
+  { actor: "Courtney Le", character: "Boo Vu", bio: null /* TODO: /cast/courtney-le.pdf */ },
+  { actor: "Sophia Nguyen", character: "Raya Tran", bio: null /* TODO: /cast/sophia-nguyen.pdf */ },
+  { actor: "Cece Doan-Ha", character: "Darla", bio: null /* TODO: /cast/cece-doan-ha.pdf */ },
+  { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: null /* TODO: /cast/dylan-dasig.pdf */ },
+  { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: null /* TODO: /cast/shaq-tantu.pdf */ },
+];
+
+/** Supporting cast — compact grid, no bio panel. */
+export const sideCast: Array<{ actor: string; character: string }> = [
+  { actor: "Guppy Vo", character: "Mr. Fredricksen" },
+  { actor: "Justin Dang", character: "Hiro Hamada" },
+  { actor: "Darwin Rodriguez", character: "Chief Benja Tran" },
+  { actor: "Jacquelin Vo", character: "Ma Da Spirit I" },
+  { actor: "Sammy Nguyen", character: "Ma Da Spirit II" },
+  { actor: "Daniel Nguyen", character: "Kim Quy" },
+  { actor: "Nathan Luong", character: "Fisherman" },
+  { actor: "Khai Nguyen", character: "Lê Lợi" },
+];
+
 export const crew = [
   { name: "TODO", role: "Director" },
   { name: "TODO", role: "Assistant Director" },
@@ -78,29 +91,28 @@ export const crew = [
   { name: "TODO", role: "Promotional Media" },
 ] as const;
 
-/**
- * Sponsors — tiered. Add a `url` if you want the name to link out. Add `logo`
- * (path under /public) for tiers where you want a logo wall instead of text.
- */
-export const sponsors = {
-  presenting: [
-    { name: "TODO Presenting Sponsor", url: null as string | null, logo: null as string | null },
+export type Sponsor = { name: string; url: string | null; logo: string | null };
+
+export const sponsors: {
+  platinum: Sponsor[];
+  gold: Sponsor[];
+  silver: Sponsor[];
+} = {
+  platinum: [
+    { name: "Vietnamese Youth Educational Association of Washington D.C. (VYEA)", url: null, logo: null },
+    { name: "Dupont Central Jewelry", url: null, logo: null },
   ],
   gold: [
-    { name: "TODO Gold Sponsor", url: null, logo: null },
+    { name: "Asian American Community Center", url: null, logo: null },
   ],
   silver: [
-    { name: "TODO Silver Sponsor", url: null, logo: null },
+    { name: "Eden Center", url: null, logo: null },
+    { name: "Noval DC", url: null, logo: null },
+    { name: "Drunk Fruit", url: null, logo: null },
+    { name: "Len V. Tran", url: null, logo: null },
   ],
-  community: [
-    { name: "TODO Community Supporter", url: null, logo: null },
-  ],
-} as const;
+};
 
-/**
- * Acknowledgments — distinct from sponsors. Use this for parents, advisors,
- * the venue, alumni who came back to help, etc.
- */
 export const acknowledgments = [
   "W.T. Woodson High School for hosting our stage",
   "GMU VSA alumni who returned to direct, mentor, and choreograph",
@@ -111,6 +123,6 @@ export const acknowledgments = [
 export const contact = {
   email: "gmuvsa@gmu.edu", // TODO: confirm the right inbox
   instagram: "gmu.vsa", // TODO: confirm handle
-  facebook: null as string | null, // e.g. "gmuvsa"
+  facebook: null as string | null,
   website: "https://www.gmuvsa.org", // TODO: confirm or remove
 } as const;

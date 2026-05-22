@@ -1,7 +1,5 @@
 import { Section } from "@/components/Section";
-import { sponsors } from "@/lib/show-config";
-
-type Sponsor = { name: string; url: string | null; logo: string | null };
+import { sponsors, type Sponsor } from "@/lib/show-config";
 
 function Tier({
   label,
@@ -10,15 +8,14 @@ function Tier({
 }: {
   label: string;
   items: ReadonlyArray<Sponsor>;
-  size: "xl" | "lg" | "md" | "sm";
+  size: "xl" | "lg" | "md";
 }) {
   if (items.length === 0) return null;
 
   const sizeClass = {
-    xl: "text-3xl sm:text-4xl",
-    lg: "text-2xl sm:text-3xl",
-    md: "text-xl sm:text-2xl",
-    sm: "text-lg sm:text-xl",
+    xl: "text-2xl sm:text-3xl",
+    lg: "text-xl sm:text-2xl",
+    md: "text-lg sm:text-xl",
   }[size];
 
   return (
@@ -59,10 +56,9 @@ export function Sponsors() {
   return (
     <Section id="sponsors" eyebrow="With Thanks To" heading="Our Sponsors">
       <div className="space-y-14">
-        <Tier label="Presenting" items={sponsors.presenting} size="xl" />
+        <Tier label="Platinum" items={sponsors.platinum} size="xl" />
         <Tier label="Gold" items={sponsors.gold} size="lg" />
         <Tier label="Silver" items={sponsors.silver} size="md" />
-        <Tier label="Community" items={sponsors.community} size="sm" />
       </div>
     </Section>
   );
