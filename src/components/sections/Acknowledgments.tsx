@@ -1,26 +1,31 @@
 import { Section } from "@/components/Section";
 import { acknowledgments } from "@/lib/show-config";
-import { Sparkles } from "lucide-react";
 
 export function Acknowledgments() {
   return (
     <Section
       id="acknowledgments"
+      number="VI"
       eyebrow="In Gratitude"
       heading="Special Thanks"
       className="bg-void-2"
     >
-      <ul className="mx-auto grid max-w-3xl grid-cols-1 gap-3">
+      <ul className="mx-auto max-w-2xl space-y-5 text-center">
         {acknowledgments.map((line, i) => (
           <li
             key={i}
-            className="flex items-start gap-3 rounded-md border border-silver/10 bg-void/40 px-5 py-4 text-parchment/90"
+            className="font-editorial text-[clamp(1.05rem,1.4vw,1.35rem)] italic leading-relaxed text-parchment/90"
           >
-            <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-jade" />
-            <span>{line}</span>
+            {line}
           </li>
         ))}
       </ul>
+
+      <div className="mt-16 flex justify-center">
+        <span aria-hidden className="font-editorial text-2xl italic text-silver-dim">
+          ❦
+        </span>
+      </div>
     </Section>
   );
 }

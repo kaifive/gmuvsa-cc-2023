@@ -1,7 +1,17 @@
 import { Section } from "@/components/Section";
 import { sponsors, type Sponsor } from "@/lib/show-config";
 
-function Tier({
+function TierLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.4em] text-silver-dim">
+      <span aria-hidden className="hairline w-12" />
+      <span>{children}</span>
+      <span aria-hidden className="hairline w-12" />
+    </div>
+  );
+}
+
+function FlatTier({
   label,
   items,
   size,
@@ -13,16 +23,14 @@ function Tier({
   if (items.length === 0) return null;
 
   const sizeClass = {
-    lg: "text-xl sm:text-2xl",
-    md: "text-lg sm:text-xl",
+    lg: "text-[clamp(1.25rem,2.4vw,1.75rem)]",
+    md: "text-[clamp(1.05rem,1.8vw,1.375rem)]",
   }[size];
 
   return (
-    <div className="text-center">
-      <p className="mb-6 text-xs font-medium uppercase tracking-[0.32em] text-silver-dim">
-        {label}
-      </p>
-      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+    <div>
+      <TierLabel>{label}</TierLabel>
+      <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
         {items.map((s, i) => {
           const content = (
             <span className={`font-display font-semibold text-bone ${sizeClass}`}>
@@ -55,14 +63,12 @@ function PlatinumTier({ items }: { items: ReadonlyArray<Sponsor> }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="text-center">
-      <p className="mb-6 text-xs font-medium uppercase tracking-[0.32em] text-silver-dim">
-        Platinum
-      </p>
-      <ul className="flex flex-col items-center gap-4">
+    <div>
+      <TierLabel>Platinum</TierLabel>
+      <ul className="mt-8 flex flex-col items-center gap-6">
         {items.map((s, i) => (
-          <li key={`${s.name}-${i}`} className="flex flex-col items-center gap-4">
-            <span className="block max-w-md text-balance font-display text-2xl font-semibold leading-tight text-bone sm:text-3xl">
+          <li key={`${s.name}-${i}`} className="flex flex-col items-center gap-6">
+            <span className="block max-w-md text-balance text-center font-display text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-tight text-bone">
               {s.url ? (
                 <a
                   href={s.url}
@@ -77,8 +83,8 @@ function PlatinumTier({ items }: { items: ReadonlyArray<Sponsor> }) {
               )}
             </span>
             {i < items.length - 1 && (
-              <span aria-hidden className="text-base text-silver-dim">
-                —
+              <span aria-hidden className="font-editorial text-xl italic text-silver-dim">
+                ✦
               </span>
             )}
           </li>
@@ -90,11 +96,11 @@ function PlatinumTier({ items }: { items: ReadonlyArray<Sponsor> }) {
 
 export function Sponsors() {
   return (
-    <Section id="sponsors" eyebrow="With Thanks To" heading="Our Sponsors">
-      <div className="space-y-14">
+    <Section id="sponsors" number="V" eyebrow="With Thanks To" heading="Our Sponsors">
+      <div className="space-y-20">
         <PlatinumTier items={sponsors.platinum} />
-        <Tier label="Gold" items={sponsors.gold} size="lg" />
-        <Tier label="Silver" items={sponsors.silver} size="md" />
+        <FlatTier label="Gold" items={sponsors.gold} size="lg" />
+        <FlatTier label="Silver" items={sponsors.silver} size="md" />
       </div>
     </Section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Cinzel } from "next/font/google";
+import { Geist, Cinzel, Cormorant_Garamond } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/lib/show-config";
@@ -15,6 +15,14 @@ const cinzel = Cinzel({
   variable: "--font-cinzel",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -58,9 +66,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${cinzel.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${cinzel.variable} ${cormorant.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-void text-parchment selection:bg-mist/40 selection:text-bone">
+      <body className="grain-overlay relative min-h-full flex flex-col bg-void text-parchment">
         {children}
         <Analytics />
         <SpeedInsights />
