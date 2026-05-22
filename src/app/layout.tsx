@@ -61,7 +61,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${cinzel.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-void text-parchment selection:bg-mist/40 selection:text-bone">
+      <body className="min-h-full flex flex-col text-parchment selection:bg-mist/40 selection:text-bone">
         <SmokeBackground />
         {children}
         <Analytics />

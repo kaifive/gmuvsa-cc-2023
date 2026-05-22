@@ -10,9 +10,9 @@ import { useScroll, useTransform, motion } from "framer-motion";
  */
 export function SmokeBackground() {
   const { scrollYProgress } = useScroll();
-  const yFar = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const yNear = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacityNear = useTransform(scrollYProgress, [0, 0.4, 1], [0.18, 0.28, 0.22]);
+  const yFar = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const yNear = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const opacityNear = useTransform(scrollYProgress, [0, 0.4, 1], [0.32, 0.42, 0.36]);
 
   return (
     <div
@@ -25,7 +25,7 @@ export function SmokeBackground() {
       {/* Far layer — slow, dim, broader wisps */}
       <motion.div
         style={{ y: yFar }}
-        className="absolute -inset-y-[20%] inset-x-0 opacity-15"
+        className="absolute -inset-y-[20%] inset-x-0 opacity-25"
       >
         <SmokeSVG seed={3} baseFrequency="0.005 0.009" blur={32} />
       </motion.div>
@@ -37,9 +37,6 @@ export function SmokeBackground() {
       >
         <SmokeSVG seed={7} baseFrequency="0.009 0.014" blur={22} />
       </motion.div>
-
-      {/* Soft vignette to keep edges from feeling cluttered */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,transparent_30%,rgba(5,6,10,0.85)_100%)]" />
     </div>
   );
 }

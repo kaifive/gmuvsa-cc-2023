@@ -49,12 +49,15 @@
   --font-display: var(--font-cinzel);
 }
 
-html, body {
+html {
   background: var(--background);
   color: var(--foreground);
 }
 
 body {
+  /* No background here — SmokeBackground (fixed, -z-10) paints the void itself
+     so the smoke layer is visible behind the page content. */
+  color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;

@@ -37,14 +37,14 @@ export function Cast() {
               <button
                 type="button"
                 onClick={() => setLightbox({ src: member.bio!, alt: `${member.actor} as ${member.character}` })}
-                className="relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-lg border border-silver/15 bg-void-2 transition hover:border-mist/50 hover:shadow-[0_20px_50px_-12px_rgba(91,160,217,0.35)]"
+                className="relative block aspect-[11/17] w-full cursor-pointer overflow-hidden rounded-lg border border-silver/15 bg-void-2 transition hover:border-mist/50 hover:shadow-[0_20px_50px_-12px_rgba(91,160,217,0.35)]"
                 aria-label={`View full poster for ${member.actor}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={member.bio}
                   alt={`${member.actor} as ${member.character}`}
-                  className="absolute inset-0 h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
               </button>

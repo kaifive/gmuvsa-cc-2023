@@ -39,7 +39,7 @@ export function Hero() {
           <p className="mt-8 max-w-xl text-base leading-relaxed text-parchment/80 sm:text-lg">
             A fantasy-adventure stage production by the {siteConfig.orgShort}.
             The grown-up Russell, Boo, and Raya quest across Vietnam to assemble
-            a mythic suit of armor — and stop an evil Jack-Jack from destroying
+            a mythic suit of armor to stop an evil Jack-Jack from destroying
             the wilderness.
           </p>
 
