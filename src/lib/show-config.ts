@@ -25,7 +25,6 @@ export const siteConfig = {
 export const synopsis = {
   heading: "The Story",
   body: `Occurring in the Pixar Universe, the Grown UP versions of Russell and Boo, accompanied by Disney's Raya, embark on a quest to assemble a magical set of armor based on Vietnamese folklore to stop Jack-Jack from destroying the wilderness. On their journey throughout Vietnam, they encounter fierce beasts, treacherous traps, and personal hardships — using their wit and will to overcome them. As they travel through notable locations throughout Vietnam, they meet a host of characters, making both allies and enemies, and discover the truth about everlasting memories. Will our trio be able to stay one step ahead of Jack-Jack and his destructive ways, or will their efforts be in vain? Only time will tell in this thrilling adventure filled with magic, mystery, and heart.`,
-  pullQuote: "Honor the past. Embrace the present. Shape the future.",
 } as const;
 
 export const videos = {

@@ -17,12 +17,6 @@ export function Synopsis() {
         <p className="text-lg leading-relaxed text-parchment/90 sm:text-xl">
           {synopsis.body}
         </p>
-
-        <figure className="mt-12 border-l-2 border-jade/60 pl-6">
-          <blockquote className="font-display text-2xl italic text-bone sm:text-3xl">
-            &ldquo;{synopsis.pullQuote}&rdquo;
-          </blockquote>
-        </figure>
       </motion.div>
     </Section>
   );
