@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Ticket, Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/show-config";
+import { smoothScrollToHash } from "@/lib/smooth-scroll";
 
 const links = [
   { href: "/#synopsis", label: "Story" },
@@ -26,14 +27,12 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile drawer on viewport resize past breakpoint
   useEffect(() => {
     const onResize = () => window.innerWidth >= 768 && setMobileOpen(false);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Lock body scroll while drawer is open
   useEffect(() => {
     if (!mobileOpen) return;
     document.body.style.overflow = "hidden";
@@ -41,6 +40,25 @@ export function Nav() {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
+
+  /**
+   * Intercept clicks on in-page hash links so re-clicking the same link
+   * always scrolls (default browser behavior is a no-op when the hash
+   * doesn't change).
+   */
+  const onHashLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (!href.includes("#")) return;
+    const [path] = href.split("#");
+    const onSamePath =
+      !path || path === "/" || path === window.location.pathname;
+    if (!onSamePath) return;
+    e.preventDefault();
+    setMobileOpen(false);
+    smoothScrollToHash(href);
+  };
 
   return (
     <>
@@ -55,7 +73,7 @@ export function Nav() {
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:gap-6 sm:px-6">
           <Link
             href="/"
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => onHashLinkClick(e, "/#top")}
             className="block cursor-pointer transition hover:opacity-80"
             aria-label="Grown UP — home"
           >
@@ -74,6 +92,7 @@ export function Nav() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    onClick={(e) => onHashLinkClick(e, l.href)}
                     className="group relative cursor-pointer py-1 transition hover:text-bone"
                   >
                     {l.label}
@@ -141,7 +160,7 @@ export function Nav() {
                 >
                   <Link
                     href={l.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => onHashLinkClick(e, l.href)}
                     className="block border-b border-silver/10 py-5 font-display text-2xl text-bone transition hover:text-mist"
                   >
                     {l.label}

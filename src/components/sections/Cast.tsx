@@ -22,7 +22,7 @@ export function Cast() {
 
   return (
     <Section id="cast" number="III" eyebrow="Featuring" heading="The Cast">
-      {/* Main cast — poster cards with numbered editorial labels */}
+      {/* Main cast — poster cards */}
       <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {mainCast.map((member, i) => (
           <motion.article
@@ -56,15 +56,6 @@ export function Cast() {
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   loading="lazy"
                 />
-                {/* Editorial number stamp in the top-left */}
-                <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-void/70 px-2 py-1 font-editorial text-xs italic text-bone backdrop-blur-sm">
-                  No. {String(i + 1).padStart(2, "0")}
-                </span>
-                {/* Subtle bottom gradient to anchor the number */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-void/60 to-transparent"
-                />
               </button>
             )}
 
@@ -73,7 +64,7 @@ export function Cast() {
                 <span className="uppercase">{member.actor}</span>
                 <span className="font-editorial text-sm italic tracking-normal text-silver-dim"> as</span>
               </p>
-              <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-chrome">
+              <h3 className="mt-2 text-2xl font-semibold leading-tight text-chrome">
                 {member.character}
               </h3>
             </div>
@@ -89,17 +80,12 @@ export function Cast() {
           <span aria-hidden className="hairline w-12" />
         </div>
         <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-x-12 gap-y-2 sm:grid-cols-2">
-          {sideCast.map((member, i) => (
+          {sideCast.map((member) => (
             <li
               key={member.actor}
               className="group flex items-baseline justify-between gap-4 border-b border-silver/10 py-3.5 transition hover:border-silver/30"
             >
-              <span className="flex items-baseline gap-3">
-                <span className="font-editorial text-sm italic text-silver-dim">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="font-display text-base text-bone">{member.actor}</span>
-              </span>
+              <span className="font-display text-base text-bone">{member.actor}</span>
               <span className="text-right font-editorial text-sm italic text-silver">
                 {member.character}
               </span>

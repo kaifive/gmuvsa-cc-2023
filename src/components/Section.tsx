@@ -60,16 +60,13 @@ export function Section({
                     {number}.
                   </span>
                 )}
-                {number && eyebrow && (
-                  <span aria-hidden className="h-px w-8 bg-silver/30" />
-                )}
                 {eyebrow && <span>{eyebrow}</span>}
               </div>
             )}
 
             {/* Heading */}
             {heading && (
-              <h2 className="text-chrome font-display font-semibold leading-[0.95] text-[clamp(2.25rem,5.4vw,4.25rem)]">
+              <h2 className="text-chrome font-semibold leading-[1.05] text-[clamp(2.25rem,5.4vw,4.25rem)]">
                 {heading}
               </h2>
             )}

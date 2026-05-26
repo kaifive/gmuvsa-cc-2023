@@ -1,6 +1,8 @@
-import Link from "next/link";
+"use client";
+
 import { ArrowUp } from "lucide-react";
 import { siteConfig } from "@/lib/show-config";
+import { smoothScrollToHash } from "@/lib/smooth-scroll";
 
 export function Footer() {
   return (
@@ -16,7 +18,6 @@ export function Footer() {
           className="h-24 w-auto opacity-90 sm:h-32"
         />
 
-        {/* Show metadata in a refined editorial row */}
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="font-editorial text-base italic text-silver sm:text-lg">
             {siteConfig.showDate}
@@ -26,7 +27,6 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Ornamental separator */}
         <div className="flex items-center gap-3 text-silver/60">
           <span aria-hidden className="hairline w-20" />
           <span className="text-sm">✦</span>
@@ -39,13 +39,14 @@ export function Footer() {
           This site is a commemorative archive.
         </p>
 
-        <Link
-          href="#top"
+        <button
+          type="button"
+          onClick={() => smoothScrollToHash("#top")}
           className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-silver/20 px-5 py-2 text-xs uppercase tracking-[0.28em] text-silver transition hover:border-mist hover:text-bone"
         >
           <ArrowUp className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5" strokeWidth={1.75} />
           Back to top
-        </Link>
+        </button>
       </div>
     </footer>
   );

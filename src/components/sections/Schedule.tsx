@@ -22,14 +22,14 @@ export function Schedule() {
             className="pointer-events-none absolute left-[1.125rem] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-silver/25 to-transparent sm:left-[7.75rem]"
           />
 
-          {schedule.map((item, i) => (
+          {schedule.map((item) => (
             <li
               key={item.time}
               className="relative grid grid-cols-[2.5rem_1fr] items-baseline gap-x-5 py-7 sm:grid-cols-[9rem_1fr] sm:gap-x-10"
             >
               {/* Time marker */}
               <div className="relative flex items-center justify-end gap-3">
-                <span className="hidden font-display text-base font-semibold tracking-wide text-chrome sm:inline sm:text-lg">
+                <span className="hidden text-base font-semibold tracking-wide text-chrome sm:inline sm:text-lg">
                   {item.time}
                 </span>
                 <span
@@ -40,13 +40,10 @@ export function Schedule() {
 
               <div>
                 {/* Time on mobile, above title */}
-                <p className="mb-1 font-display text-sm font-semibold tracking-wide text-chrome sm:hidden">
+                <p className="mb-1 text-sm font-semibold tracking-wide text-chrome sm:hidden">
                   {item.time}
                 </p>
                 <h3 className="font-display text-lg font-semibold leading-tight text-bone sm:text-xl">
-                  <span className="mr-3 font-editorial text-base font-normal italic text-silver-dim">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-parchment/75 sm:text-base">

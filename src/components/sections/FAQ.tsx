@@ -28,9 +28,6 @@ export function FAQ() {
                 aria-expanded={isOpen}
                 className="group flex w-full cursor-pointer items-baseline gap-6 py-7 text-left transition"
               >
-                <span className="font-editorial text-base italic text-silver-dim sm:text-lg">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="flex-1 font-display text-lg font-semibold leading-snug text-bone transition group-hover:text-chrome sm:text-xl">
                   {faq.question}
                 </span>
@@ -56,7 +53,7 @@ export function FAQ() {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="space-y-4 pb-8 pl-10 pr-10 sm:pl-12">
+                    <div className="space-y-4 pb-8 pr-10">
                       {faq.answer.map((paragraph, j) => (
                         <p
                           key={j}

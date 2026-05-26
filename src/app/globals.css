@@ -69,8 +69,11 @@ body {
 
 /* ─── Typography utilities ────────────────────────────────────────── */
 
-/* Silver-chrome title treatment — mimics the poster's metallic logo */
+/* Silver-chrome title treatment — mimics the poster's metallic logo.
+   Uses Cormorant Garamond so Vietnamese diacritics (Vương, Lê Lợi, etc.)
+   render correctly. Cinzel doesn't ship a Vietnamese subset. */
 .text-chrome {
+  font-family: var(--font-cormorant), Georgia, serif;
   background: linear-gradient(
     180deg,
     #f7f3ea 0%,

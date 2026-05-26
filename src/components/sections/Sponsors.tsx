@@ -68,7 +68,7 @@ function PlatinumTier({ items }: { items: ReadonlyArray<Sponsor> }) {
       <ul className="mt-8 flex flex-col items-center gap-6">
         {items.map((s, i) => (
           <li key={`${s.name}-${i}`} className="flex flex-col items-center gap-6">
-            <span className="block max-w-md text-balance text-center font-display text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-tight text-bone">
+            <span className="block max-w-2xl text-balance text-center font-display text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-tight text-bone">
               {s.url ? (
                 <a
                   href={s.url}
