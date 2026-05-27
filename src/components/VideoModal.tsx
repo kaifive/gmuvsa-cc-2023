@@ -1,28 +1,92 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { parseTimestamp, type Clip } from "@/lib/show-config";
+
+/* ─── Minimal YouTube IFrame Player API typing ───────────────────── */
+
+type YTPlayer = {
+  getCurrentTime: () => number;
+  destroy: () => void;
+};
+
+type YTConstructor = new (
+  element: HTMLIFrameElement | string,
+  options: { events?: { onReady?: () => void } },
+) => YTPlayer;
+
+declare global {
+  interface Window {
+    YT?: { Player: YTConstructor };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+/**
+ * Loads the YouTube IFrame Player API script once per page. Resolves with
+ * the global YT namespace.
+ */
+let ytApiPromise: Promise<NonNullable<Window["YT"]>> | null = null;
+function loadYouTubeApi(): Promise<NonNullable<Window["YT"]>> {
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    if (window.YT?.Player) {
+      resolve(window.YT);
+      return;
+    }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.();
+      if (window.YT) resolve(window.YT);
+    };
+    if (!document.querySelector('script[data-yt-iframe-api]')) {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.setAttribute("data-yt-iframe-api", "true");
+      document.body.appendChild(tag);
+    }
+  });
+  return ytApiPromise;
+}
+
+/* ─── Component ──────────────────────────────────────────────────── */
 
 type Props = {
   open: boolean;
   onClose: () => void;
   videoId: string | null;
   title: string;
-  /** Optional YouTube embed start (in seconds) */
+  /** Optional YouTube embed start (seconds) */
   start?: number;
-  /** Optional YouTube embed end (in seconds) */
+  /** Optional YouTube embed end (seconds) */
   end?: number;
+  /**
+   * Optional chapter markers — when provided, the modal header updates live
+   * as playback advances past each chapter's `start` timestamp.
+   */
+  chapters?: ReadonlyArray<Clip>;
 };
 
-/**
- * Modal that autoplays a YouTube video. Closes on ESC, backdrop click, or X.
- * If videoId is null, renders a small "coming soon" panel so callers can still
- * surface the button without crashing. Pass `start` / `end` to deep-link into
- * a specific moment of the video.
- */
-export function VideoModal({ open, onClose, videoId, title, start, end }: Props) {
+export function VideoModal({
+  open,
+  onClose,
+  videoId,
+  title,
+  start,
+  end,
+  chapters,
+}: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [currentTime, setCurrentTime] = useState<number>(start ?? 0);
 
+  // Re-anchor currentTime when modal opens with a new clip
+  useEffect(() => {
+    if (open) setCurrentTime(start ?? 0);
+  }, [open, start]);
+
+  // ESC + body scroll lock + autofocus
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -37,20 +101,89 @@ export function VideoModal({ open, onClose, videoId, title, start, end }: Props)
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  // Build the embed URL
+  const src = useMemo(() => {
+    if (!videoId) return null;
+    const params = new URLSearchParams({
+      autoplay: "1",
+      rel: "0",
+      enablejsapi: "1",
+    });
+    if (start && start > 0) params.set("start", String(start));
+    if (end && end > 0) params.set("end", String(end));
+    if (typeof window !== "undefined") {
+      params.set("origin", window.location.origin);
+    }
+    return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+  }, [videoId, start, end]);
 
-  const params = new URLSearchParams({ autoplay: "1", rel: "0" });
-  if (start && start > 0) params.set("start", String(start));
-  if (end && end > 0) params.set("end", String(end));
-  const src = videoId
-    ? `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`
-    : null;
+  // Pre-sort chapter markers by seconds (only when we actually need them)
+  const sortedChapters = useMemo(() => {
+    if (!chapters || chapters.length === 0) return null;
+    return chapters
+      .map((c) => ({ ...c, seconds: parseTimestamp(c.start) }))
+      .sort((a, b) => a.seconds - b.seconds);
+  }, [chapters]);
+
+  // Attach YT IFrame Player and poll getCurrentTime every 500ms
+  useEffect(() => {
+    if (!open || !src || !sortedChapters) return;
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+    let player: YTPlayer | null = null;
+    let cancelled = false;
+
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !iframeRef.current) return;
+      player = new YT.Player(iframeRef.current, {
+        events: {
+          onReady: () => {
+            intervalId = setInterval(() => {
+              try {
+                const t = player?.getCurrentTime();
+                if (typeof t === "number") setCurrentTime(t);
+              } catch {
+                /* swallow — iframe may have torn down */
+              }
+            }, 500);
+          },
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      if (intervalId) clearInterval(intervalId);
+      try {
+        player?.destroy();
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [open, src, sortedChapters]);
+
+  // Resolve the displayed title from currentTime if chapters are provided
+  const displayTitle = useMemo(() => {
+    if (!sortedChapters || sortedChapters.length === 0) return title;
+    let current: (typeof sortedChapters)[number] | undefined;
+    for (let i = sortedChapters.length - 1; i >= 0; i--) {
+      if (sortedChapters[i].seconds <= currentTime) {
+        current = sortedChapters[i];
+        break;
+      }
+    }
+    if (!current) return title;
+    return current.chapter
+      ? `${current.chapter} — ${current.title}`
+      : current.title;
+  }, [sortedChapters, currentTime, title]);
+
+  if (!open) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-label={displayTitle}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-4 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={onClose}
     >
@@ -58,13 +191,15 @@ export function VideoModal({ open, onClose, videoId, title, start, end }: Props)
         className="relative w-full max-w-5xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-lg text-bone">{title}</h2>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <h2 className="truncate font-display text-lg text-bone transition-opacity duration-200">
+            {displayTitle}
+          </h2>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-full border border-silver/20 bg-void-2 p-2 text-silver transition hover:border-mist hover:text-bone"
+            className="flex-shrink-0 cursor-pointer rounded-full border border-silver/20 bg-void-2 p-2 text-silver transition hover:border-mist hover:text-bone"
             aria-label="Close video"
           >
             <X className="h-5 w-5" />
@@ -77,6 +212,7 @@ export function VideoModal({ open, onClose, videoId, title, start, end }: Props)
             style={{ aspectRatio: "16/9" }}
           >
             <iframe
+              ref={iframeRef}
               key={src}
               className="h-full w-full"
               src={src}

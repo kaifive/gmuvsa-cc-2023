@@ -95,6 +95,7 @@ export function VideoGallery({ clips, videoId, fallbackTitle }: Props) {
         title={active ? active.title : fallbackTitle}
         start={active ? parseTimestamp(active.start) : undefined}
         end={active?.end ? parseTimestamp(active.end) : undefined}
+        chapters={clips}
       />
     </>
   );
