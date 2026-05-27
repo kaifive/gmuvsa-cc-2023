@@ -38,6 +38,41 @@ export const videos = {
   },
 } as const;
 
+/**
+ * Helper to convert "mm:ss" / "h:mm:ss" timestamps to seconds for YouTube's
+ * embed `start` / `end` URL params.
+ */
+export function parseTimestamp(t: string): number {
+  const parts = t.split(":").map(Number);
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return parts[0] || 0;
+}
+
+/**
+ * Individual performances within the full show. Each entry plays the full-show
+ * recording starting at `start` and (optionally) ending at `end`. Timestamps
+ * are written as "mm:ss" or "h:mm:ss" for readability.
+ *
+ * TODO: replace these with the real performance list + timestamps.
+ */
+export type Performance = {
+  title: string;
+  performer?: string;
+  start: string;
+  end?: string;
+};
+
+export const performances: Performance[] = [
+  { title: "Opening Number", performer: "Full Cast", start: "0:00" },
+  { title: "Act I — The Quest Begins", performer: "Russell, Boo, Raya", start: "5:30" },
+  { title: "Bamboo Forest Encounter", performer: "Full Cast", start: "18:42" },
+  { title: "Intermission Performance", start: "45:10" },
+  { title: "Act II — The Mythic Armor", performer: "Lead Cast", start: "55:30" },
+  { title: "Final Battle", performer: "Russell vs. Jack-Jack", start: "1:18:20" },
+  { title: "Curtain Call", performer: "Full Cast", start: "1:34:00" },
+];
+
 export type CastMember = {
   actor: string;
   character: string;

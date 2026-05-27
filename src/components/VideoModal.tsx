@@ -8,14 +8,19 @@ type Props = {
   onClose: () => void;
   videoId: string | null;
   title: string;
+  /** Optional YouTube embed start (in seconds) */
+  start?: number;
+  /** Optional YouTube embed end (in seconds) */
+  end?: number;
 };
 
 /**
  * Modal that autoplays a YouTube video. Closes on ESC, backdrop click, or X.
  * If videoId is null, renders a small "coming soon" panel so callers can still
- * surface the button without crashing.
+ * surface the button without crashing. Pass `start` / `end` to deep-link into
+ * a specific moment of the video.
  */
-export function VideoModal({ open, onClose, videoId, title }: Props) {
+export function VideoModal({ open, onClose, videoId, title, start, end }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -33,6 +38,13 @@ export function VideoModal({ open, onClose, videoId, title }: Props) {
   }, [open, onClose]);
 
   if (!open) return null;
+
+  const params = new URLSearchParams({ autoplay: "1", rel: "0" });
+  if (start && start > 0) params.set("start", String(start));
+  if (end && end > 0) params.set("end", String(end));
+  const src = videoId
+    ? `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`
+    : null;
 
   return (
     <div
@@ -59,14 +71,15 @@ export function VideoModal({ open, onClose, videoId, title }: Props) {
           </button>
         </div>
 
-        {videoId ? (
+        {src ? (
           <div
             className="overflow-hidden rounded-lg border border-silver/15 bg-void shadow-2xl"
             style={{ aspectRatio: "16/9" }}
           >
             <iframe
+              key={src}
               className="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+              src={src}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

@@ -12,7 +12,7 @@ export function FAQ() {
   return (
     <Section
       id="faq"
-      number="IV"
+      number="V"
       eyebrow="Good to Know"
       heading="Frequently Asked Questions"
       className="bg-void-2"

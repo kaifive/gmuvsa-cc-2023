@@ -5,7 +5,7 @@ export function Acknowledgments() {
   return (
     <Section
       id="acknowledgments"
-      number="VI"
+      number="VII"
       eyebrow="In Gratitude"
       heading="Special Thanks"
       className="bg-void-2"
