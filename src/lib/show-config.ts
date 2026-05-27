@@ -35,6 +35,8 @@ export const videos = {
   fullShow: {
     id: "V5Iw1Mx7ovI" as string | null,
     title: "Full Performance",
+    /** Where the play itself begins (Act I Scene I) — used by Hero CTA. */
+    showStart: "37:02",
   },
 } as const;
 
@@ -50,27 +52,58 @@ export function parseTimestamp(t: string): number {
 }
 
 /**
- * Individual performances within the full show. Each entry plays the full-show
- * recording starting at `start` and (optionally) ending at `end`. Timestamps
- * are written as "mm:ss" or "h:mm:ss" for readability.
- *
- * TODO: replace these with the real performance list + timestamps.
+ * Generic "deep-link into the full show at a timestamp" clip — used by both
+ * the Scenes and Performances galleries.
  */
-export type Performance = {
+export type Clip = {
+  /** Display title (e.g. "The Wilderness Explorer") */
   title: string;
+  /** Optional chapter label rendered as an eyebrow above the title */
+  chapter?: string;
+  /** Optional performer / performance descriptor (rendered italic) */
   performer?: string;
+  /** Timestamp in "mm:ss" or "h:mm:ss" */
   start: string;
+  /** Optional end timestamp — auto-stops playback at this point */
   end?: string;
 };
 
-export const performances: Performance[] = [
-  { title: "Opening Number", performer: "Full Cast", start: "0:00" },
-  { title: "Act I — The Quest Begins", performer: "Russell, Boo, Raya", start: "5:30" },
-  { title: "Bamboo Forest Encounter", performer: "Full Cast", start: "18:42" },
-  { title: "Intermission Performance", start: "45:10" },
-  { title: "Act II — The Mythic Armor", performer: "Lead Cast", start: "55:30" },
-  { title: "Final Battle", performer: "Russell vs. Jack-Jack", start: "1:18:20" },
-  { title: "Curtain Call", performer: "Full Cast", start: "1:34:00" },
+/**
+ * Show structure — every scene + ceremony in narrative order. Each card opens
+ * the full-show recording at its timestamp.
+ */
+export const scenes: Clip[] = [
+  { title: "Lion Dance", start: "0:00" },
+  { title: "Opening Ceremony", start: "9:54" },
+  { chapter: "Act I · Scene I", title: "The Wilderness Explorer", performer: "Martial Arts I", start: "37:02" },
+  { chapter: "Act I · Scene II", title: "The Calm", performer: "Variety Act · Carmella Dadulla Cuneo", start: "41:36" },
+  { chapter: "Act I · Scene III", title: "The Storm", performer: "Modern Fashion", start: "48:03" },
+  { chapter: "Act I · Scene IV", title: "Someone has to Help", start: "58:06" },
+  { chapter: "Act II · Scene I", title: "The First Step", performer: "Traditional Dance I", start: "1:02:30" },
+  { chapter: "Act II · Scene II", title: "Allegiance", start: "1:10:29" },
+  { chapter: "Act II · Scene III", title: "Belly of the Beast", performer: "Variety Act · Lion Dance", start: "1:14:24" },
+  { chapter: "Act II · Scene IV", title: "Giggles and Riddles", performer: "Traditional Fashion", start: "1:19:22" },
+  { chapter: "Act II · Scene V", title: "Loose Ends", performer: "Modern Dance I", start: "1:33:07" },
+  { chapter: "Act II · Scene VI", title: "Once Upon a Time", start: "1:41:08" },
+  { chapter: "Act II · Scene VII", title: "The Legend of Lê Lợi", performer: "Martial Arts II", start: "1:42:40" },
+  { chapter: "Act II · Scene VIII", title: "Out of the Past", start: "1:48:29" },
+  { chapter: "Act II · Scene IX", title: "The Lost Sword", performer: "Traditional Dance II", start: "1:50:24" },
+  { chapter: "Act II · Scene X", title: "Ambush", start: "1:56:04" },
+  { chapter: "Act III · Scene I", title: "Russell Alone", start: "2:00:37" },
+  { chapter: "Act III · Scene II", title: "The Truth Shall Set You Free", start: "2:02:00" },
+  { chapter: "Act III · Scene III", title: "Civil War", start: "2:05:01" },
+  { chapter: "Act III · Scene IV", title: "In Loving Memory", start: "2:06:33" },
+  { chapter: "Act III · Scene V", title: "All That Really Matters", performer: "Modern Dance II · Variety Act · Board Dance", start: "2:10:03" },
+  { title: "Closing Ceremony", start: "2:18:14" },
+];
+
+/**
+ * Standalone performance highlights — dance / fashion / martial arts / variety
+ * acts pulled out of the show for a focused gallery. Timestamps will be added
+ * by Khai in a follow-up.
+ */
+export const performances: Clip[] = [
+  // TODO: paste performance timestamps here.
 ];
 
 export type CastMember = {

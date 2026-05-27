@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Synopsis } from "@/components/sections/Synopsis";
 import { Schedule } from "@/components/sections/Schedule";
 import { Cast } from "@/components/sections/Cast";
+import { Scenes } from "@/components/sections/Scenes";
 import { Performances } from "@/components/sections/Performances";
 import { FAQ } from "@/components/sections/FAQ";
 import { Sponsors } from "@/components/sections/Sponsors";
@@ -20,6 +21,7 @@ export default function Home() {
         <Synopsis />
         <Schedule />
         <Cast />
+        <Scenes />
         <Performances />
         <FAQ />
         <Sponsors />

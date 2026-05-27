@@ -96,7 +96,7 @@ function PlatinumTier({ items }: { items: ReadonlyArray<Sponsor> }) {
 
 export function Sponsors() {
   return (
-    <Section id="sponsors" number="VI" eyebrow="With Thanks To" heading="Our Sponsors">
+    <Section id="sponsors" number="VII" eyebrow="With Thanks To" heading="Our Sponsors">
       <div className="space-y-20">
         <PlatinumTier items={sponsors.platinum} />
         <FlatTier label="Gold" items={sponsors.gold} size="lg" />

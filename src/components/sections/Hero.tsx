@@ -5,7 +5,7 @@ import { motion, type Variants } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 import { Play, Film, MapPin, Calendar, Ticket } from "lucide-react";
-import { siteConfig, videos } from "@/lib/show-config";
+import { siteConfig, videos, parseTimestamp } from "@/lib/show-config";
 import { VideoModal } from "@/components/VideoModal";
 
 export function Hero() {
@@ -163,6 +163,7 @@ export function Hero() {
         onClose={() => setOpenModal(null)}
         videoId={videos.fullShow.id}
         title={videos.fullShow.title}
+        start={parseTimestamp(videos.fullShow.showStart)}
       />
     </section>
   );

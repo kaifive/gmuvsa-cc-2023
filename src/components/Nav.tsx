@@ -12,7 +12,8 @@ const links = [
   { href: "/#synopsis", label: "Story" },
   { href: "/#schedule", label: "Schedule" },
   { href: "/#cast", label: "Cast" },
-  { href: "/#performances", label: "Watch" },
+  { href: "/#scenes", label: "Scenes" },
+  { href: "/#performances", label: "Performances" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#sponsors", label: "Sponsors" },
 ];
