@@ -9,6 +9,7 @@ import { parseTimestamp, type Clip } from "@/lib/show-config";
 
 type YTPlayer = {
   getCurrentTime: () => number;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
   destroy: () => void;
 };
 
@@ -67,6 +68,12 @@ type Props = {
    * as playback advances past each chapter's `start` timestamp.
    */
   chapters?: ReadonlyArray<Clip>;
+  /**
+   * When true (with `start` + `end` provided), the player seeks back to `start`
+   * whenever playback crosses `end` — looping the segment indefinitely. The
+   * YouTube `end` URL param is suppressed so the player doesn't pause.
+   */
+  loop?: boolean;
 };
 
 export function VideoModal({
@@ -77,10 +84,16 @@ export function VideoModal({
   start,
   end,
   chapters,
+  loop = false,
 }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [currentTime, setCurrentTime] = useState<number>(start ?? 0);
+
+  // Loop config in a ref so the polling effect can read fresh values without
+  // re-attaching the YT player every time props change.
+  const loopRef = useRef({ loop, start: start ?? 0, end: end ?? 0 });
+  loopRef.current = { loop, start: start ?? 0, end: end ?? 0 };
 
   // Re-anchor currentTime when modal opens with a new clip
   useEffect(() => {
@@ -111,7 +124,9 @@ export function VideoModal({
       enablejsapi: "1",
     });
     if (start && start > 0) params.set("start", String(start));
-    if (end && end > 0) params.set("end", String(end));
+    // Omit YouTube's `end` param when looping so the player keeps playing
+    // past the end (we'll seek it back manually via the IFrame API).
+    if (end && end > 0 && !loop) params.set("end", String(end));
     if (typeof window !== "undefined") {
       params.set("origin", window.location.origin);
     }
@@ -126,9 +141,11 @@ export function VideoModal({
       .sort((a, b) => a.seconds - b.seconds);
   }, [chapters]);
 
-  // Attach YT IFrame Player and poll getCurrentTime every 500ms
+  // Attach YT IFrame Player and poll getCurrentTime — needed for either
+  // live chapter title updates or segment looping.
+  const needsApi = !!sortedChapters || loop;
   useEffect(() => {
-    if (!open || !src || !sortedChapters) return;
+    if (!open || !src || !needsApi) return;
     let intervalId: ReturnType<typeof setInterval> | undefined;
     let player: YTPlayer | null = null;
     let cancelled = false;
@@ -141,11 +158,18 @@ export function VideoModal({
             intervalId = setInterval(() => {
               try {
                 const t = player?.getCurrentTime();
-                if (typeof t === "number") setCurrentTime(t);
+                if (typeof t !== "number") return;
+                setCurrentTime(t);
+
+                const { loop: shouldLoop, start: loopStart, end: loopEnd } =
+                  loopRef.current;
+                if (shouldLoop && loopEnd > 0 && t >= loopEnd) {
+                  player?.seekTo(loopStart, true);
+                }
               } catch {
                 /* swallow — iframe may have torn down */
               }
-            }, 500);
+            }, 250);
           },
         },
       });
@@ -160,7 +184,7 @@ export function VideoModal({
         /* ignore */
       }
     };
-  }, [open, src, sortedChapters]);
+  }, [open, src, needsApi]);
 
   // Resolve the displayed title from currentTime if chapters are provided
   const displayTitle = useMemo(() => {

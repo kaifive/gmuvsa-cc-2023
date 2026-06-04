@@ -103,7 +103,20 @@ export const scenes: Clip[] = [
  * by Khai in a follow-up.
  */
 export const performances: Clip[] = [
-  // TODO: paste performance timestamps here.
+  { title: "Lion Dance I", start: "0:00", end: "9:19" },
+  { title: "Martial Arts I", start: "38:21", end: "39:04" },
+  { title: "Fight Scene I", start: "39:49", end: "40:34" },
+  { title: "Variety Act I", performer: "Carmella Dadulla Cuneo", start: "41:36", end: "43:56" },
+  { title: "Modern Fashion", start: "48:55", end: "54:12" },
+  { title: "Traditional Dance I", start: "1:03:09", end: "1:07:08" },
+  { title: "Variety Act II", performer: "Lion Dance", start: "1:16:24", end: "1:17:52" },
+  { title: "Traditional Fashion", start: "1:21:50", end: "1:28:43" },
+  { title: "Modern Dance I", start: "1:36:15", end: "1:38:00" },
+  { title: "Martial Arts II", start: "1:44:04", end: "1:44:59" },
+  { title: "Fight Scene II", start: "1:46:14", end: "1:46:41" },
+  { title: "Traditional Dance II", start: "1:51:19", end: "1:54:10" },
+  { title: "Modern Dance II", start: "2:12:14", end: "2:14:30" },
+  { title: "Variety Act III", performer: "Board Dance", start: "2:14:53", end: "2:17:58" },
 ];
 
 export type CastMember = {

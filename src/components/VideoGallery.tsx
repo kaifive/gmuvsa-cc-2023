@@ -12,13 +12,20 @@ type Props = {
   videoId: string | null;
   /** Fallback title shown in the modal header if a clip has no chapter */
   fallbackTitle: string;
+  /**
+   * When true, each clip plays its [start, end] segment on a loop and the
+   * modal title stays fixed on that clip (chapters disabled). When false
+   * (default), playback continues past the start and the modal title updates
+   * live as playback crosses other clips' timestamps.
+   */
+  loop?: boolean;
 };
 
 /**
  * Shared gallery — cards open the source video at the clip's timestamp via
  * YouTube's `?start=N` URL param.
  */
-export function VideoGallery({ clips, videoId, fallbackTitle }: Props) {
+export function VideoGallery({ clips, videoId, fallbackTitle, loop = false }: Props) {
   const [active, setActive] = useState<Clip | null>(null);
 
   const thumbnail = videoId
@@ -95,7 +102,8 @@ export function VideoGallery({ clips, videoId, fallbackTitle }: Props) {
         title={active ? active.title : fallbackTitle}
         start={active ? parseTimestamp(active.start) : undefined}
         end={active?.end ? parseTimestamp(active.end) : undefined}
-        chapters={clips}
+        chapters={loop ? undefined : clips}
+        loop={loop}
       />
     </>
   );

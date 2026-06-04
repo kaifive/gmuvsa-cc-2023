@@ -20,6 +20,7 @@ export function Performances() {
             clips={performances}
             videoId={videos.fullShow.id}
             fallbackTitle={videos.fullShow.title}
+            loop
           />
         </>
       ) : (
