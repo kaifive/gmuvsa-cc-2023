@@ -115,9 +115,9 @@ export type CastMember = {
 
 /** Lead cast — large cards with the character poster inline. */
 export const mainCast: CastMember[] = [
-  { actor: "Alexander Nguyen", character: "Russell Nguyen", bio: "/cast/russell poster-1.png" },
-  { actor: "Courtney Le", character: "Boo Vu", bio: "/cast/boo poster-1.png" },
-  { actor: "Sophia Nguyen", character: "Raya Tran", bio: "/cast/RAYA POSTER-1.png" },
+  { actor: "Alexander Nguyen", character: "Russell Nguyễn", bio: "/cast/russell poster-1.png" },
+  { actor: "Courtney Le", character: "Boo Vũ", bio: "/cast/boo poster-1.png" },
+  { actor: "Sophia Nguyen", character: "Raya Trần", bio: "/cast/RAYA POSTER-1.png" },
   { actor: "Cece Doan-Ha", character: "Darla", bio: "/cast/darla poster-1.png" },
   { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: "/cast/jackjack poster-1.png" },
   { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: "/cast/dylan poster-1.png" },
@@ -175,6 +175,8 @@ export const schedule: Array<{
   time: string;
   title: string;
   description: string;
+  /** When true, the description renders as a button that opens the full-show modal. */
+  openFullShow?: boolean;
 }> = [
   { time: "2:00 PM", title: "Doors Open to the Public", description: "Come when doors open to participate in our preshow entertainment" },
   { time: "3:00 PM", title: "Opening Ceremonies", description: "Featuring guest performances and speeches from our officers" },
@@ -182,7 +184,12 @@ export const schedule: Array<{
   { time: "4:30 PM", title: "Intermission", description: "Don't miss a word from our sponsors and participate in our exciting raffles" },
   { time: "4:50 PM", title: "Act II.b & Act III", description: "Watch as our story unfolds as our characters continue their journey and uncover the truth" },
   { time: "5:30 PM", title: "Closing Ceremonies", description: "Stay for our curtain call" },
-  { time: "6:00 PM", title: "Doors Close to the Public", description: "Check back later to rewatch our Culture Show recording" },
+  {
+    time: "6:00 PM",
+    title: "Doors Close to the Public",
+    description: "Rewatch our Culture Show recording",
+    openFullShow: true,
+  },
 ];
 
 export const scheduleNote =
@@ -223,13 +230,6 @@ export const faqs: Array<{ question: string; answer: string[] }> = [
       "In partnership with One Body Village Canada and One Body Village Vietnam (known as Nhịp Cầu Hạnh Phúc), they deliver programs aimed at rescue, restoration, and prevention of child sexual exploitation. This year, OBV's project is to help the child survivors of sexual abuse and exploitation regain their human dignity, realize their self-worth, and restore their self-esteem through art therapy.",
     ],
   },
-];
-
-export const acknowledgments = [
-  "W.T. Woodson High School for hosting our stage",
-  "GMU VSA alumni who returned to direct, mentor, and choreograph",
-  "Families and friends who fed the cast through every rehearsal",
-  "TODO: add specific names from the program's thank-you page",
 ];
 
 export const contact = {

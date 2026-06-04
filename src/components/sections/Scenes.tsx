@@ -11,10 +11,6 @@ export function Scenes() {
       heading="Scenes"
       className="bg-void-2"
     >
-      <p className="mx-auto mb-16 max-w-2xl text-center font-editorial text-base italic text-silver-dim sm:text-lg">
-        Every act, scene, and ceremony — click any card to jump straight into
-        the full recording at that moment.
-      </p>
       <VideoGallery
         clips={scenes}
         videoId={videos.fullShow.id}

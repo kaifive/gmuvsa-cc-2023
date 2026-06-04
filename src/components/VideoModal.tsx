@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { parseTimestamp, type Clip } from "@/lib/show-config";
 
@@ -179,12 +180,12 @@ export function VideoModal({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={displayTitle}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-4 backdrop-blur-xl animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 px-4 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -238,6 +239,7 @@ export function VideoModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

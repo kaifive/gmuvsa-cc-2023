@@ -8,7 +8,6 @@ import { Scenes } from "@/components/sections/Scenes";
 import { Performances } from "@/components/sections/Performances";
 import { FAQ } from "@/components/sections/FAQ";
 import { Sponsors } from "@/components/sections/Sponsors";
-import { Acknowledgments } from "@/components/sections/Acknowledgments";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -25,7 +24,6 @@ export default function Home() {
         <Performances />
         <FAQ />
         <Sponsors />
-        <Acknowledgments />
       </main>
       <Footer />
     </>
