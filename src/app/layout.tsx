@@ -33,6 +33,9 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.title}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: [{ url: "/favicon.webp", type: "image/webp" }],
+  },
   keywords: [
     "Grown UP",
     "Ký Ức Vĩnh Cửu",

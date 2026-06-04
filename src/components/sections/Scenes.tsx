@@ -18,28 +18,30 @@ type ActGroup = {
 };
 
 /**
- * Group scenes into a playbill structure: any non-chaptered item before the
- * first chaptered item becomes "Prelude"; non-chaptered items after the last
+ * Group scenes into a playbill structure: non-chaptered items before the
+ * first chaptered item become "Prelude"; non-chaptered items after the last
  * chaptered item become "Curtain"; everything else gets bucketed by Act.
+ * Act II is split into II.a and II.b at the intermission.
  */
 function groupScenes(arr: Clip[]): ActGroup[] {
   const groups: ActGroup[] = [];
   let current: ActGroup | null = null;
 
+  const labelFor = (chapter: string | undefined, hasChapterAfter: boolean) => {
+    if (!chapter) return hasChapterAfter ? "Prelude" : "Curtain";
+    // Check most-specific prefixes first so "Act III" doesn't get bucketed
+    // into "Act II" via startsWith collisions.
+    if (chapter.startsWith("Act III")) return "Act III";
+    if (chapter.startsWith("Act II.a")) return "Act II.a";
+    if (chapter.startsWith("Act II.b")) return "Act II.b";
+    if (chapter.startsWith("Act II")) return "Act II";
+    if (chapter.startsWith("Act I")) return "Act I";
+    return "Other";
+  };
+
   arr.forEach((s, idx) => {
-    let label: string;
-    if (!s.chapter) {
-      const hasChapterAfter = arr.slice(idx + 1).some((x) => !!x.chapter);
-      label = hasChapterAfter ? "Prelude" : "Curtain";
-    } else if (s.chapter.includes("Act III")) {
-      label = "Act III";
-    } else if (s.chapter.includes("Act II")) {
-      label = "Act II";
-    } else if (s.chapter.includes("Act I")) {
-      label = "Act I";
-    } else {
-      label = "Other";
-    }
+    const hasChapterAfter = arr.slice(idx + 1).some((x) => !!x.chapter);
+    const label = labelFor(s.chapter, hasChapterAfter);
 
     if (!current || current.label !== label) {
       current = { label, items: [] };
@@ -51,7 +53,7 @@ function groupScenes(arr: Clip[]): ActGroup[] {
   return groups;
 }
 
-/** Pull the Roman-numeral marker out of "Act II · Scene VII" → "VII". */
+/** Pull the Roman-numeral marker out of "Act II.a · Scene V" → "V". */
 function sceneMarker(chapter: string | undefined): string | null {
   if (!chapter) return null;
   const m = chapter.match(/Scene\s+([IVX]+)/);
@@ -70,6 +72,12 @@ export function Scenes() {
       heading="Scenes"
       className="bg-void-2"
     >
+      {/* Lead — frames the playbill as watchable */}
+      <p className="mx-auto mb-14 max-w-2xl text-center font-editorial text-base italic text-silver-dim sm:text-lg">
+        The full program — click any scene to play the recording from that
+        moment.
+      </p>
+
       <div className="mx-auto max-w-3xl">
         {groups.map((group, gi) => (
           <motion.section
@@ -79,13 +87,13 @@ export function Scenes() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{
               duration: 0.7,
-              delay: gi * 0.06,
+              delay: gi * 0.05,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
             className="mb-16 last:mb-0"
           >
-            {/* Act banner — ornate divider with the label centered */}
-            <div className="mb-9 flex items-center gap-5">
+            {/* Act banner */}
+            <div className="mb-8 flex items-center gap-5">
               <span className="hairline flex-1" />
               <h3 className="text-chrome text-xs font-semibold uppercase leading-none tracking-[0.55em] sm:text-sm sm:tracking-[0.6em]">
                 {group.label}
@@ -102,7 +110,7 @@ export function Scenes() {
                     <button
                       type="button"
                       onClick={() => setActive(scene)}
-                      className="group grid w-full cursor-pointer grid-cols-[1.75rem_1fr_auto] items-baseline gap-x-4 border-t border-silver/10 py-5 text-left transition-colors duration-300 hover:border-mist/30 sm:grid-cols-[3rem_1fr_auto] sm:gap-x-7"
+                      className="group grid w-full cursor-pointer grid-cols-[1.75rem_1fr_auto] items-baseline gap-x-4 rounded-sm border-t border-silver/10 px-2 py-5 text-left transition-all duration-300 hover:border-mist/40 hover:bg-mist/[0.04] sm:grid-cols-[3rem_1fr_auto] sm:gap-x-7 sm:px-3"
                     >
                       {/* Scene marker (Roman numeral or ✦) */}
                       <span className="font-editorial text-base italic leading-none text-silver-dim transition-colors duration-300 group-hover:text-mist sm:text-lg">
@@ -121,13 +129,16 @@ export function Scenes() {
                         )}
                       </div>
 
-                      {/* Time + play hint */}
-                      <span className="flex items-baseline gap-2 font-editorial text-sm tabular-nums italic text-silver-dim transition-colors duration-300 group-hover:text-bone sm:gap-3 sm:text-base">
-                        {scene.start}
+                      {/* Play icon + time — play is always visible at low
+                          opacity so the row clearly reads as a video cue */}
+                      <span className="flex items-baseline gap-2.5 font-editorial text-sm tabular-nums italic transition-colors duration-300 sm:gap-3 sm:text-base">
                         <Play
-                          className="h-3 w-3 -translate-y-0.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                          className="h-3 w-3 -translate-y-px text-silver/40 transition-all duration-300 group-hover:scale-110 group-hover:text-mist sm:h-3.5 sm:w-3.5"
                           fill="currentColor"
                         />
+                        <span className="text-silver-dim transition-colors duration-300 group-hover:text-bone">
+                          {scene.start}
+                        </span>
                       </span>
                     </button>
                   </li>

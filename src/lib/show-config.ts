@@ -79,16 +79,16 @@ export const scenes: Clip[] = [
   { chapter: "Act I · Scene II", title: "The Calm", performer: "Variety Act · Carmella Dadulla Cuneo", start: "41:36" },
   { chapter: "Act I · Scene III", title: "The Storm", performer: "Modern Fashion", start: "48:03" },
   { chapter: "Act I · Scene IV", title: "Someone has to Help", start: "58:06" },
-  { chapter: "Act II · Scene I", title: "The First Step", performer: "Traditional Dance I", start: "1:02:30" },
-  { chapter: "Act II · Scene II", title: "Allegiance", start: "1:10:29" },
-  { chapter: "Act II · Scene III", title: "Belly of the Beast", performer: "Variety Act · Lion Dance", start: "1:14:24" },
-  { chapter: "Act II · Scene IV", title: "Giggles and Riddles", performer: "Traditional Fashion", start: "1:19:22" },
-  { chapter: "Act II · Scene V", title: "Loose Ends", performer: "Modern Dance I", start: "1:33:07" },
-  { chapter: "Act II · Scene VI", title: "Once Upon a Time", start: "1:41:08" },
-  { chapter: "Act II · Scene VII", title: "The Legend of Lê Lợi", performer: "Martial Arts II", start: "1:42:40" },
-  { chapter: "Act II · Scene VIII", title: "Out of the Past", start: "1:48:29" },
-  { chapter: "Act II · Scene IX", title: "The Lost Sword", performer: "Traditional Dance II", start: "1:50:24" },
-  { chapter: "Act II · Scene X", title: "Ambush", start: "1:56:04" },
+  { chapter: "Act II.a · Scene I", title: "The First Step", performer: "Traditional Dance I", start: "1:02:30" },
+  { chapter: "Act II.a · Scene II", title: "Allegiance", start: "1:10:29" },
+  { chapter: "Act II.a · Scene III", title: "Belly of the Beast", performer: "Variety Act · Lion Dance", start: "1:14:24" },
+  { chapter: "Act II.a · Scene IV", title: "Giggles and Riddles", performer: "Traditional Fashion", start: "1:19:22" },
+  { chapter: "Act II.a · Scene V", title: "Loose Ends", performer: "Modern Dance I", start: "1:33:07" },
+  { chapter: "Act II.b · Scene VI", title: "Once Upon a Time", start: "1:41:08" },
+  { chapter: "Act II.b · Scene VII", title: "The Legend of Lê Lợi", performer: "Martial Arts II", start: "1:42:40" },
+  { chapter: "Act II.b · Scene VIII", title: "Out of the Past", start: "1:48:29" },
+  { chapter: "Act II.b · Scene IX", title: "The Lost Sword", performer: "Traditional Dance II", start: "1:50:24" },
+  { chapter: "Act II.b · Scene X", title: "Ambush", start: "1:56:04" },
   { chapter: "Act III · Scene I", title: "Russell Alone", start: "2:00:37" },
   { chapter: "Act III · Scene II", title: "The Truth Shall Set You Free", start: "2:02:00" },
   { chapter: "Act III · Scene III", title: "Civil War", start: "2:05:01" },
@@ -99,24 +99,124 @@ export const scenes: Clip[] = [
 
 /**
  * Standalone performance highlights — dance / fashion / martial arts / variety
- * acts pulled out of the show for a focused gallery. Timestamps will be added
- * by Khai in a follow-up.
+ * acts pulled out of the show for a focused gallery.
  */
-export const performances: Clip[] = [
-  { title: "Lion Dance I", start: "0:00", end: "9:19" },
-  { title: "Martial Arts I", start: "38:21", end: "39:04" },
-  { title: "Fight Scene I", start: "39:49", end: "40:34" },
-  { title: "Variety Act I", performer: "Carmella Dadulla Cuneo", start: "41:36", end: "43:56" },
-  { title: "Modern Fashion", start: "48:55", end: "54:12" },
-  { title: "Traditional Dance I", start: "1:03:09", end: "1:07:08" },
-  { title: "Variety Act II", performer: "Lion Dance", start: "1:16:24", end: "1:17:52" },
-  { title: "Traditional Fashion", start: "1:21:50", end: "1:28:43" },
-  { title: "Modern Dance I", start: "1:36:15", end: "1:38:00" },
-  { title: "Martial Arts II", start: "1:44:04", end: "1:44:59" },
-  { title: "Fight Scene II", start: "1:46:14", end: "1:46:41" },
-  { title: "Traditional Dance II", start: "1:51:19", end: "1:54:10" },
-  { title: "Modern Dance II", start: "2:12:14", end: "2:14:30" },
-  { title: "Variety Act III", performer: "Board Dance", start: "2:14:53", end: "2:17:58" },
+export type Performance = Clip & {
+  /** Modern vs Traditional designation — displayed as a tag */
+  style?: "modern" | "traditional";
+  /** Director credits (rendered "Dir. X, Y, Z") */
+  directors?: string[];
+  /** Choreographer credits (rendered "Chor. X, Y") */
+  choreographers?: string[];
+  /** Presenting group credit (e.g. lion dance troupe) */
+  presentedBy?: string;
+};
+
+export const performances: Performance[] = [
+  {
+    title: "Lion Dance I",
+    start: "0:00",
+    end: "9:19",
+    style: "traditional",
+    presentedBy: "Lạc Long Quân Lion Dance Team",
+  },
+  {
+    title: "Martial Arts I",
+    start: "38:21",
+    end: "39:04",
+    style: "modern",
+    directors: ["Khai Nguyen"],
+    choreographers: ["Khai Nguyen"],
+  },
+  {
+    title: "Fight Scene I",
+    start: "39:49",
+    end: "40:34",
+    style: "modern",
+    directors: ["Khai Nguyen"],
+    choreographers: ["Khai Nguyen"],
+  },
+  {
+    title: "Variety Act I",
+    performer: "Carmella Dadulla Cuneo",
+    start: "41:36",
+    end: "43:56",
+    style: "modern",
+  },
+  {
+    title: "Modern Fashion",
+    start: "48:55",
+    end: "54:12",
+    style: "modern",
+    directors: ["Ethan Thai", "Britney Nguyen", "Katherine Phan"],
+  },
+  {
+    title: "Traditional Dance I",
+    start: "1:03:09",
+    end: "1:07:08",
+    style: "traditional",
+  },
+  {
+    title: "Variety Act II",
+    performer: "Lion Dance",
+    start: "1:16:24",
+    end: "1:17:52",
+    style: "traditional",
+    presentedBy: "Lạc Long Quân Lion Dance Team",
+  },
+  {
+    title: "Traditional Fashion",
+    start: "1:21:50",
+    end: "1:28:43",
+    style: "traditional",
+    directors: ["Ethan Thai", "Britney Nguyen", "Katherine Phan"],
+  },
+  {
+    title: "Modern Dance I",
+    start: "1:36:15",
+    end: "1:38:00",
+    style: "modern",
+    directors: ["Jack Vuong", "Darwin Rodriguez", "Jaqueline Vo"],
+    choreographers: ["Phillip Nguyen", "Hailey Lee"],
+  },
+  {
+    title: "Martial Arts II",
+    start: "1:44:04",
+    end: "1:44:59",
+    style: "modern",
+    directors: ["Khai Nguyen"],
+    choreographers: ["Khai Nguyen"],
+  },
+  {
+    title: "Fight Scene II",
+    start: "1:46:14",
+    end: "1:46:41",
+    style: "modern",
+    directors: ["Khai Nguyen"],
+    choreographers: ["Khai Nguyen"],
+  },
+  {
+    title: "Traditional Dance II",
+    start: "1:51:19",
+    end: "1:54:10",
+    style: "traditional",
+  },
+  {
+    title: "Modern Dance II",
+    start: "2:12:14",
+    end: "2:14:30",
+    style: "modern",
+    directors: ["Jack Vuong", "Darwin Rodriguez", "Jaqueline Vo"],
+    choreographers: ["Jay Hutchinson", "Dhanzel Mangona"],
+  },
+  {
+    title: "Variety Act III",
+    performer: "Board Dance",
+    start: "2:14:53",
+    end: "2:17:58",
+    style: "modern",
+    choreographers: ["Jay Hutchinson"],
+  },
 ];
 
 export type CastMember = {
