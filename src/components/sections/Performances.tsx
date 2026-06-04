@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Repeat } from "lucide-react";
+import { Play } from "lucide-react";
 import { Section } from "@/components/Section";
 import {
   performances,
@@ -14,25 +14,26 @@ import { VideoModal } from "@/components/VideoModal";
 import { cn } from "@/lib/cn";
 
 type Category = "martial" | "dance" | "fashion" | "variety";
-type Filter = Category | "all";
+type Style = "modern" | "traditional";
+type CategoryFilter = Category | "all";
+type StyleFilter = Style | "all";
 
-/** Derive a performance category from its title. */
-function categorize(title: string): Category {
-  if (/martial|fight/i.test(title)) return "martial";
-  if (/fashion/i.test(title)) return "fashion";
-  if (/lion dance/i.test(title)) return "variety";
-  if (/dance/i.test(title)) return "dance";
+/**
+ * Derive a category from the performance — prefers the explicit `category`
+ * field; falls back to a regex match on the title.
+ */
+function categorize(perf: Performance): Category {
+  if (perf.category) return perf.category;
+  if (/martial|fight/i.test(perf.title)) return "martial";
+  if (/fashion/i.test(perf.title)) return "fashion";
+  if (/lion dance/i.test(perf.title)) return "variety";
+  if (/dance/i.test(perf.title)) return "dance";
   return "variety";
 }
 
 const CATEGORY: Record<
   Category,
-  {
-    label: string;
-    stripeBg: string;
-    text: string;
-    glowRGB: string;
-  }
+  { label: string; stripeBg: string; text: string; glowRGB: string }
 > = {
   martial: {
     label: "Martial Arts",
@@ -60,12 +61,9 @@ const CATEGORY: Record<
   },
 };
 
-const FILTER_ORDER: Filter[] = ["all", "dance", "martial", "fashion", "variety"];
+const CATEGORY_FILTERS: CategoryFilter[] = ["all", "dance", "martial", "fashion", "variety"];
+const STYLE_FILTERS: StyleFilter[] = ["all", "modern", "traditional"];
 
-/**
- * Compact credit line for one role — "Dir. Jack Vuong, Darwin Rodriguez, Jaqueline Vo".
- * Returns null when there's nothing to render so the parent can skip the row.
- */
 function Credit({
   role,
   names,
@@ -84,20 +82,21 @@ function Credit({
 
 export function Performances() {
   const [active, setActive] = useState<Performance | null>(null);
-  const [filter, setFilter] = useState<Filter>("all");
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
+  const [styleFilter, setStyleFilter] = useState<StyleFilter>("all");
 
   const annotated = useMemo(
     () =>
       performances.map((p, originalIndex) => ({
         clip: p,
         originalIndex,
-        category: categorize(p.title),
+        category: categorize(p),
       })),
     [],
   );
 
-  const counts = useMemo(() => {
-    const c: Record<Filter, number> = {
+  const categoryCounts = useMemo(() => {
+    const c: Record<CategoryFilter, number> = {
       all: annotated.length,
       martial: 0,
       dance: 0,
@@ -108,13 +107,40 @@ export function Performances() {
     return c;
   }, [annotated]);
 
+  const styleCounts = useMemo(() => {
+    const c: Record<StyleFilter, number> = {
+      all: annotated.length,
+      modern: 0,
+      traditional: 0,
+    };
+    annotated.forEach((a) => {
+      if (a.clip.style) c[a.clip.style] += 1;
+    });
+    return c;
+  }, [annotated]);
+
   const visible = useMemo(
     () =>
-      filter === "all"
-        ? annotated
-        : annotated.filter((a) => a.category === filter),
-    [annotated, filter],
+      annotated.filter(
+        (a) =>
+          (categoryFilter === "all" || a.category === categoryFilter) &&
+          (styleFilter === "all" || a.clip.style === styleFilter),
+      ),
+    [annotated, categoryFilter, styleFilter],
   );
+
+  /** Clicking an already-active pill resets to "all". Clicking "all" while
+   *  already active is a no-op. */
+  const onCategoryClick = (next: CategoryFilter) => {
+    setCategoryFilter((current) =>
+      next !== "all" && next === current ? "all" : next,
+    );
+  };
+  const onStyleClick = (next: StyleFilter) => {
+    setStyleFilter((current) =>
+      next !== "all" && next === current ? "all" : next,
+    );
+  };
 
   if (performances.length === 0) {
     return (
@@ -140,38 +166,36 @@ export function Performances() {
       eyebrow="Highlights"
       heading="Performances"
     >
-      {/* Filter pills */}
-      <div className="mb-14 flex flex-wrap items-center justify-center gap-2">
-        {FILTER_ORDER.map((f) => {
-          const isActive = filter === f;
-          const meta = f === "all" ? null : CATEGORY[f];
-          return (
-            <button
+      {/* Two-row filter — style then discipline */}
+      <div className="mb-12 flex flex-col items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {STYLE_FILTERS.map((f) => (
+            <FilterPill
               key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={cn(
-                "group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.22em] transition-all duration-300",
-                isActive
-                  ? "border-bone bg-bone text-void shadow-[0_0_30px_-8px_rgba(244,240,232,0.5)]"
-                  : "border-silver/20 text-silver hover:border-silver/50 hover:text-bone",
-              )}
+              active={styleFilter === f}
+              onClick={() => onStyleClick(f)}
+              count={styleCounts[f]}
             >
-              {meta && (
-                <span
-                  className={cn(
-                    "inline-block h-1.5 w-1.5 rounded-full",
-                    meta.stripeBg,
-                  )}
-                />
-              )}
-              <span>{f === "all" ? "All" : meta!.label}</span>
-              <span className="text-[0.65em] tracking-normal opacity-50">
-                {counts[f]}
-              </span>
-            </button>
-          );
-        })}
+              {f === "all" ? "All" : f === "modern" ? "Modern" : "Traditional"}
+            </FilterPill>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {CATEGORY_FILTERS.map((f) => {
+            const meta = f === "all" ? null : CATEGORY[f];
+            return (
+              <FilterPill
+                key={f}
+                active={categoryFilter === f}
+                onClick={() => onCategoryClick(f)}
+                count={categoryCounts[f]}
+                dotClass={meta?.stripeBg}
+              >
+                {f === "all" ? "All" : meta!.label}
+              </FilterPill>
+            );
+          })}
+        </div>
       </div>
 
       {/* Card grid */}
@@ -204,7 +228,7 @@ export function Performances() {
                     "--cat-glow": `rgba(${meta.glowRGB}, 0.4)`,
                   } as React.CSSProperties
                 }
-                className="group relative flex w-full min-h-[26rem] cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
+                className="group relative flex min-h-[26rem] w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
                 aria-label={`Play ${perf.title} on loop from ${perf.start}`}
               >
                 {/* Vertical category stripe */}
@@ -216,7 +240,7 @@ export function Performances() {
                   )}
                 />
 
-                {/* Category-tinted ambient glow on hover */}
+                {/* Category-tinted glow on hover */}
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -228,7 +252,7 @@ export function Performances() {
                 {/* Play button — hover reveal */}
                 <span
                   aria-hidden
-                  className="absolute bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-silver/40 bg-void/70 text-bone backdrop-blur-md opacity-0 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100"
+                  className="absolute bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-silver/40 bg-void/70 text-bone opacity-0 backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:opacity-100"
                 >
                   <Play
                     className="h-4 w-4 translate-x-px"
@@ -236,50 +260,40 @@ export function Performances() {
                   />
                 </span>
 
-                {/* Card content */}
                 <div className="relative z-10 flex h-full flex-col p-6">
-                  {/* Top row — tags + loop badge */}
+                  {/* Top row — category badge (left) + style badge (right) */}
                   <div className="flex items-start justify-between gap-3">
                     <span
                       className={cn(
-                        "flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.65rem] font-medium uppercase tracking-[0.22em]",
+                        "flex items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-[0.22em]",
+                        meta.text,
                       )}
                     >
-                      <span className={cn("flex items-center gap-1.5", meta.text)}>
-                        <span
-                          className={cn(
-                            "inline-block h-1 w-1 rounded-full",
-                            meta.stripeBg,
-                          )}
-                        />
-                        {meta.label}
+                      <span
+                        className={cn(
+                          "inline-block h-1 w-1 rounded-full",
+                          meta.stripeBg,
+                        )}
+                      />
+                      {meta.label}
+                    </span>
+                    {perf.style && (
+                      <span className="flex-shrink-0 rounded-full border border-silver/15 bg-void/50 px-2.5 py-0.5 text-[0.6rem] font-medium uppercase tracking-[0.22em] text-silver backdrop-blur-sm">
+                        {perf.style === "traditional"
+                          ? "Traditional"
+                          : "Modern"}
                       </span>
-                      {perf.style && (
-                        <>
-                          <span className="text-silver-dim/40">·</span>
-                          <span className="text-silver">
-                            {perf.style === "traditional"
-                              ? "Traditional"
-                              : "Modern"}
-                          </span>
-                        </>
-                      )}
-                    </span>
-                    <span className="flex-shrink-0 inline-flex items-center gap-1 rounded-full border border-silver/15 bg-void/50 px-2 py-0.5 text-[0.55rem] font-medium uppercase tracking-[0.2em] text-silver-dim backdrop-blur-sm">
-                      <Repeat className="h-2.5 w-2.5" strokeWidth={2} />
-                      Loop
-                    </span>
+                    )}
                   </div>
 
-                  {/* Big display numeral — uses original index so the number
-                      stays tied to the performance, not its filtered position */}
+                  {/* Big display numeral */}
                   <div className="my-4 flex flex-1 items-center">
                     <span className="text-chrome font-display font-bold leading-none -tracking-[0.04em] text-[clamp(4rem,9vw,6rem)]">
                       {String(originalIndex + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  {/* Bottom block — title, performer, credits, time */}
+                  {/* Bottom: title, performer (italic), credits, time */}
                   <div>
                     <h3 className="text-chrome text-xl font-semibold leading-tight">
                       {perf.title}
@@ -296,7 +310,9 @@ export function Performances() {
                         <Credit role="Chor." names={perf.choreographers} />
                         {perf.presentedBy && (
                           <p className="text-[0.78rem] leading-snug text-silver">
-                            <span className="text-silver-dim">Presented by </span>
+                            <span className="text-silver-dim">
+                              Presented by{" "}
+                            </span>
                             {perf.presentedBy}
                           </p>
                         )}
@@ -328,5 +344,43 @@ export function Performances() {
         loop
       />
     </Section>
+  );
+}
+
+function FilterPill({
+  active,
+  onClick,
+  count,
+  dotClass,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  count: number;
+  dotClass?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.22em] transition-all duration-300",
+        active
+          ? "border-bone bg-bone text-void shadow-[0_0_30px_-8px_rgba(244,240,232,0.5)]"
+          : "border-silver/20 text-silver hover:border-silver/50 hover:text-bone",
+      )}
+    >
+      {dotClass && (
+        <span
+          className={cn(
+            "inline-block h-1.5 w-1.5 rounded-full",
+            dotClass,
+          )}
+        />
+      )}
+      <span>{children}</span>
+      <span className="text-[0.65em] tracking-normal opacity-50">{count}</span>
+    </button>
   );
 }

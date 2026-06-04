@@ -129,14 +129,16 @@ export function Scenes() {
                         )}
                       </div>
 
-                      {/* Play icon + time — play is always visible at low
-                          opacity so the row clearly reads as a video cue */}
-                      <span className="flex items-baseline gap-2.5 font-editorial text-sm tabular-nums italic transition-colors duration-300 sm:gap-3 sm:text-base">
+                      {/* Play icon + time — play visible at rest so the
+                          row reads as a video cue. items-center keeps icon
+                          and italic timestamp visually aligned (baseline
+                          alignment was offset by SVG box vs italic baseline). */}
+                      <span className="inline-flex items-center gap-2 font-editorial text-sm tabular-nums italic transition-colors duration-300 sm:gap-2.5 sm:text-base">
                         <Play
-                          className="h-3 w-3 -translate-y-px text-silver/40 transition-all duration-300 group-hover:scale-110 group-hover:text-mist sm:h-3.5 sm:w-3.5"
+                          className="h-3 w-3 text-silver/40 transition-all duration-300 group-hover:scale-110 group-hover:text-mist sm:h-[0.85rem] sm:w-[0.85rem]"
                           fill="currentColor"
                         />
-                        <span className="text-silver-dim transition-colors duration-300 group-hover:text-bone">
+                        <span className="text-silver-dim leading-none transition-colors duration-300 group-hover:text-bone">
                           {scene.start}
                         </span>
                       </span>

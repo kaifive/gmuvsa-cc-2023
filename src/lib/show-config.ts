@@ -102,6 +102,8 @@ export const scenes: Clip[] = [
  * acts pulled out of the show for a focused gallery.
  */
 export type Performance = Clip & {
+  /** Discipline tag — displayed as the colored category badge. */
+  category?: "martial" | "dance" | "fashion" | "variety";
   /** Modern vs Traditional designation — displayed as a tag */
   style?: "modern" | "traditional";
   /** Director credits (rendered "Dir. X, Y, Z") */
@@ -115,106 +117,121 @@ export type Performance = Clip & {
 export const performances: Performance[] = [
   {
     title: "Lion Dance I",
+    category: "variety",
+    style: "traditional",
     start: "0:00",
     end: "9:19",
-    style: "traditional",
     presentedBy: "Lạc Long Quân Lion Dance Team",
   },
   {
     title: "Martial Arts I",
+    category: "martial",
+    style: "modern",
     start: "38:21",
     end: "39:04",
-    style: "modern",
-    directors: ["Khai Nguyen"],
-    choreographers: ["Khai Nguyen"],
+    directors: ["Khai Nguyễn"],
+    choreographers: ["Khai Nguyễn"],
   },
   {
     title: "Fight Scene I",
+    category: "martial",
+    style: "modern",
     start: "39:49",
     end: "40:34",
-    style: "modern",
-    directors: ["Khai Nguyen"],
-    choreographers: ["Khai Nguyen"],
+    directors: ["Khai Nguyễn"],
+    choreographers: ["Khai Nguyễn"],
   },
   {
-    title: "Variety Act I",
-    performer: "Carmella Dadulla Cuneo",
+    title: "Carmella Dadulla Cuneo",
+    category: "variety",
+    style: "modern",
     start: "41:36",
     end: "43:56",
-    style: "modern",
   },
   {
     title: "Modern Fashion",
+    category: "fashion",
+    style: "modern",
     start: "48:55",
     end: "54:12",
-    style: "modern",
-    directors: ["Ethan Thai", "Britney Nguyen", "Katherine Phan"],
+    directors: ["Ethan Thái", "Britney Nguyễn", "Katherine Phan"],
   },
   {
     title: "Traditional Dance I",
+    category: "dance",
+    style: "traditional",
     start: "1:03:09",
     end: "1:07:08",
-    style: "traditional",
+    directors: ["Daniel Nguyễn", "Don Trần", "Megan Trần", "Lara Trần"],
+    choreographers: ["Daniel Nguyễn", "Don Trần", "Megan Trần", "Lara Trần"],
   },
   {
-    title: "Variety Act II",
-    performer: "Lion Dance",
+    title: "Lion Dance II",
+    category: "variety",
+    style: "traditional",
     start: "1:16:24",
     end: "1:17:52",
-    style: "traditional",
     presentedBy: "Lạc Long Quân Lion Dance Team",
   },
   {
     title: "Traditional Fashion",
+    category: "fashion",
+    style: "traditional",
     start: "1:21:50",
     end: "1:28:43",
-    style: "traditional",
-    directors: ["Ethan Thai", "Britney Nguyen", "Katherine Phan"],
+    directors: ["Ethan Thái", "Britney Nguyễn", "Katherine Phan"],
   },
   {
     title: "Modern Dance I",
+    category: "dance",
+    style: "modern",
     start: "1:36:15",
     end: "1:38:00",
-    style: "modern",
-    directors: ["Jack Vuong", "Darwin Rodriguez", "Jaqueline Vo"],
-    choreographers: ["Phillip Nguyen", "Hailey Lee"],
+    directors: ["Jack Vương", "Darwin Rodriguez", "Jacqueline Võ"],
+    choreographers: ["Phillip Nguyễn", "Hailey Lee"],
   },
   {
     title: "Martial Arts II",
+    category: "martial",
+    style: "modern",
     start: "1:44:04",
     end: "1:44:59",
-    style: "modern",
-    directors: ["Khai Nguyen"],
-    choreographers: ["Khai Nguyen"],
+    directors: ["Khai Nguyễn"],
+    choreographers: ["Khai Nguyễn"],
   },
   {
     title: "Fight Scene II",
+    category: "martial",
+    style: "modern",
     start: "1:46:14",
     end: "1:46:41",
-    style: "modern",
-    directors: ["Khai Nguyen"],
-    choreographers: ["Khai Nguyen"],
+    directors: ["Khai Nguyễn"],
+    choreographers: ["Khai Nguyễn"],
   },
   {
     title: "Traditional Dance II",
+    category: "dance",
+    style: "traditional",
     start: "1:51:19",
     end: "1:54:10",
-    style: "traditional",
+    directors: ["Daniel Nguyễn", "Don Trần", "Megan Trần", "Lara Trần"],
+    choreographers: ["Dinah Lê"],
   },
   {
     title: "Modern Dance II",
+    category: "dance",
+    style: "modern",
     start: "2:12:14",
     end: "2:14:30",
-    style: "modern",
-    directors: ["Jack Vuong", "Darwin Rodriguez", "Jaqueline Vo"],
+    directors: ["Jack Vương", "Darwin Rodriguez", "Jacqueline Võ"],
     choreographers: ["Jay Hutchinson", "Dhanzel Mangona"],
   },
   {
-    title: "Variety Act III",
-    performer: "Board Dance",
+    title: "Board Dance",
+    category: "variety",
+    style: "modern",
     start: "2:14:53",
     end: "2:17:58",
-    style: "modern",
     choreographers: ["Jay Hutchinson"],
   },
 ];
@@ -228,24 +245,24 @@ export type CastMember = {
 
 /** Lead cast — large cards with the character poster inline. */
 export const mainCast: CastMember[] = [
-  { actor: "Alexander Nguyen", character: "Russell Nguyễn", bio: "/cast/russell poster-1.png" },
-  { actor: "Courtney Le", character: "Boo Vũ", bio: "/cast/boo poster-1.png" },
-  { actor: "Sophia Nguyen", character: "Raya Trần", bio: "/cast/RAYA POSTER-1.png" },
-  { actor: "Cece Doan-Ha", character: "Darla", bio: "/cast/darla poster-1.png" },
+  { actor: "Alexander Nguyễn", character: "Russell Nguyễn", bio: "/cast/russell poster-1.png" },
+  { actor: "Courtney Lê", character: "Boo Vũ", bio: "/cast/boo poster-1.png" },
+  { actor: "Sophia Nguyễn", character: "Raya Trần", bio: "/cast/RAYA POSTER-1.png" },
+  { actor: "Cece Đoàn-Hà", character: "Darla", bio: "/cast/darla poster-1.png" },
   { actor: "Shaq Tantu", character: 'Jack-Jack "Vương" Parr', bio: "/cast/jackjack poster-1.png" },
   { actor: "Dylan Dasig", character: "Harris / Hamish / Hubert", bio: "/cast/dylan poster-1.png" },
 ];
 
 /** Supporting cast — compact grid, no bio panel. */
 export const sideCast: Array<{ actor: string; character: string }> = [
-  { actor: "Guppy Vo", character: "Mr. Fredricksen" },
-  { actor: "Justin Dang", character: "Hiro Hamada" },
-  { actor: "Darwin Rodriguez", character: "Chief Benja Tran" },
-  { actor: "Jacqueline Vo", character: "Ma Da Spirit I" },
-  { actor: "Sammy Nguyen", character: "Ma Da Spirit II" },
-  { actor: "Daniel Nguyen", character: "Kim Quy" },
-  { actor: "Nathan Luong", character: "Fisherman" },
-  { actor: "Khai Nguyen", character: "Lê Lợi" },
+  { actor: "Guppy Võ", character: "Mr. Fredricksen" },
+  { actor: "Justin Đặng", character: "Hiro Hamada" },
+  { actor: "Darwin Rodriguez", character: "Chief Benja Trần" },
+  { actor: "Jacqueline Võ", character: "Ma Da Spirit I" },
+  { actor: "Sammy Nguyễn", character: "Ma Da Spirit II" },
+  { actor: "Daniel Nguyễn", character: "Kim Quy" },
+  { actor: "Nathan Lương", character: "Fisherman" },
+  { actor: "Khai Nguyễn", character: "Lê Lợi" },
 ];
 
 export const crew = [
@@ -280,7 +297,7 @@ export const sponsors: {
     { name: "Eden Center", url: null, logo: null },
     { name: "Noval DC", url: null, logo: null },
     { name: "Drunk Fruit", url: null, logo: null },
-    { name: "Len V. Tran", url: null, logo: null },
+    { name: "Len V. Trần", url: null, logo: null },
   ],
 };
 
@@ -326,7 +343,7 @@ export const faqs: Array<{ question: string; answer: string[] }> = [
     answer: [
       "Attending our Culture Show is the easiest way of supporting GMUVSA and the Culture Show. Be sure to use the RSVP link to reserve your ticket before the show.",
       "For GMU students and alumni who wish to participate in the show, reach out to our organization for more information. You do not need to be in the Vietnamese Student Association (VSA) to participate in the show.",
-      "For information regarding our sponsorship packages, please contact our Culture Chairs Khai Nguyen & Jen Pham at the following email address: gmuvsa.culturechair@gmail.com.",
+      "For information regarding our sponsorship packages, please contact our Culture Chairs Khai Nguyễn & Jen Phạm at the following email address: gmuvsa.culturechair@gmail.com.",
     ],
   },
   {
