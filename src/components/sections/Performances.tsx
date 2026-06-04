@@ -285,11 +285,9 @@ export function Performances() {
                     )}
                   </div>
 
-                  {/* Spacer — pushes the content block down */}
-                  <div className="min-h-10 flex-1" aria-hidden />
-
-                  {/* Bottom block — title is the dominant element */}
-                  <div>
+                  {/* Title-first content — top-aligned so titles share a
+                      consistent Y position across all cards in a row */}
+                  <div className="mt-7">
                     <h3 className="text-chrome text-[clamp(1.5rem,2.4vw,1.85rem)] font-semibold leading-[1.1]">
                       {perf.title}
                     </h3>
