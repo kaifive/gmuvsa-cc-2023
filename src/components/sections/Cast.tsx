@@ -85,7 +85,7 @@ export function Cast() {
               key={member.actor}
               className="group flex items-baseline justify-between gap-4 border-b border-silver/10 py-3.5 transition hover:border-silver/30"
             >
-              <span className="font-display text-base text-bone">{member.actor}</span>
+              <span className="font-editorial text-base text-bone">{member.actor}</span>
               <span className="text-right font-editorial text-sm italic text-silver">
                 {member.character}
               </span>

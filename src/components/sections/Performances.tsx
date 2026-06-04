@@ -87,9 +87,8 @@ export function Performances() {
 
   const annotated = useMemo(
     () =>
-      performances.map((p, originalIndex) => ({
+      performances.map((p) => ({
         clip: p,
-        originalIndex,
         category: categorize(p),
       })),
     [],
@@ -205,7 +204,7 @@ export function Performances() {
       >
         <AnimatePresence mode="popLayout">
           {visible.map((entry, i) => {
-            const { clip: perf, originalIndex, category } = entry;
+            const { clip: perf, category } = entry;
             const meta = CATEGORY[category];
             const hasCredits =
               perf.directors || perf.choreographers || perf.presentedBy;
@@ -228,7 +227,7 @@ export function Performances() {
                     "--cat-glow": `rgba(${meta.glowRGB}, 0.4)`,
                   } as React.CSSProperties
                 }
-                className="group relative flex min-h-[26rem] w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
+                className="group relative flex min-h-[18rem] w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
                 aria-label={`Play ${perf.title} on loop from ${perf.start}`}
               >
                 {/* Vertical category stripe */}
@@ -286,16 +285,12 @@ export function Performances() {
                     )}
                   </div>
 
-                  {/* Big display numeral */}
-                  <div className="my-4 flex flex-1 items-center">
-                    <span className="text-chrome font-display font-bold leading-none -tracking-[0.04em] text-[clamp(4rem,9vw,6rem)]">
-                      {String(originalIndex + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                  {/* Spacer — pushes the content block down */}
+                  <div className="min-h-10 flex-1" aria-hidden />
 
-                  {/* Bottom: title, performer (italic), credits, time */}
+                  {/* Bottom block — title is the dominant element */}
                   <div>
-                    <h3 className="text-chrome text-xl font-semibold leading-tight">
+                    <h3 className="text-chrome text-[clamp(1.5rem,2.4vw,1.85rem)] font-semibold leading-[1.1]">
                       {perf.title}
                     </h3>
                     {perf.performer && (

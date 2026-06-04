@@ -33,7 +33,7 @@ function FlatTier({
       <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
         {items.map((s, i) => {
           const content = (
-            <span className={`font-display font-semibold text-bone ${sizeClass}`}>
+            <span className={`font-editorial font-semibold text-bone ${sizeClass}`}>
               {s.name}
             </span>
           );

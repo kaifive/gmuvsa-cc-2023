@@ -217,7 +217,7 @@ export function VideoModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between gap-4">
-          <h2 className="truncate font-display text-lg text-bone transition-opacity duration-200">
+          <h2 className="truncate font-editorial text-lg text-bone transition-opacity duration-200">
             {displayTitle}
           </h2>
           <button
@@ -252,7 +252,7 @@ export function VideoModal({
             style={{ aspectRatio: "16/9" }}
           >
             <div className="px-8">
-              <p className="font-display text-xl text-bone">{title}</p>
+              <p className="font-editorial text-xl text-bone">{title}</p>
               <p className="mt-2 text-sm">
                 Video coming soon — add the YouTube ID to
                 <code className="mx-1 rounded bg-void px-1.5 py-0.5 text-xs text-mist">
