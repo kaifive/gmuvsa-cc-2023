@@ -14,9 +14,7 @@ import { VideoModal } from "@/components/VideoModal";
 import { cn } from "@/lib/cn";
 
 type Category = "martial" | "dance" | "fashion" | "variety";
-type Style = "modern" | "traditional";
 type CategoryFilter = Category | "all";
-type StyleFilter = Style | "all";
 
 /**
  * Derive a category from the performance — prefers the explicit `category`
@@ -62,7 +60,6 @@ const CATEGORY: Record<
 };
 
 const CATEGORY_FILTERS: CategoryFilter[] = ["all", "dance", "martial", "fashion", "variety"];
-const STYLE_FILTERS: StyleFilter[] = ["all", "modern", "traditional"];
 
 function Credit({
   role,
@@ -83,7 +80,6 @@ function Credit({
 export function Performances() {
   const [active, setActive] = useState<Performance | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
-  const [styleFilter, setStyleFilter] = useState<StyleFilter>("all");
 
   const annotated = useMemo(
     () =>
@@ -106,37 +102,18 @@ export function Performances() {
     return c;
   }, [annotated]);
 
-  const styleCounts = useMemo(() => {
-    const c: Record<StyleFilter, number> = {
-      all: annotated.length,
-      modern: 0,
-      traditional: 0,
-    };
-    annotated.forEach((a) => {
-      if (a.clip.style) c[a.clip.style] += 1;
-    });
-    return c;
-  }, [annotated]);
-
   const visible = useMemo(
     () =>
       annotated.filter(
-        (a) =>
-          (categoryFilter === "all" || a.category === categoryFilter) &&
-          (styleFilter === "all" || a.clip.style === styleFilter),
+        (a) => categoryFilter === "all" || a.category === categoryFilter,
       ),
-    [annotated, categoryFilter, styleFilter],
+    [annotated, categoryFilter],
   );
 
   /** Clicking an already-active pill resets to "all". Clicking "all" while
    *  already active is a no-op. */
   const onCategoryClick = (next: CategoryFilter) => {
     setCategoryFilter((current) =>
-      next !== "all" && next === current ? "all" : next,
-    );
-  };
-  const onStyleClick = (next: StyleFilter) => {
-    setStyleFilter((current) =>
       next !== "all" && next === current ? "all" : next,
     );
   };
@@ -165,36 +142,22 @@ export function Performances() {
       eyebrow="Highlights"
       heading="Performances"
     >
-      {/* Two-row filter — style then discipline */}
-      <div className="mb-12 flex flex-col items-center gap-3">
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {STYLE_FILTERS.map((f) => (
+      {/* Discipline filter */}
+      <div className="mb-12 flex flex-wrap items-center justify-center gap-2">
+        {CATEGORY_FILTERS.map((f) => {
+          const meta = f === "all" ? null : CATEGORY[f];
+          return (
             <FilterPill
               key={f}
-              active={styleFilter === f}
-              onClick={() => onStyleClick(f)}
-              count={styleCounts[f]}
+              active={categoryFilter === f}
+              onClick={() => onCategoryClick(f)}
+              count={categoryCounts[f]}
+              dotClass={meta?.stripeBg}
             >
-              {f === "all" ? "All" : f === "modern" ? "Modern" : "Traditional"}
+              {f === "all" ? "All" : meta!.label}
             </FilterPill>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {CATEGORY_FILTERS.map((f) => {
-            const meta = f === "all" ? null : CATEGORY[f];
-            return (
-              <FilterPill
-                key={f}
-                active={categoryFilter === f}
-                onClick={() => onCategoryClick(f)}
-                count={categoryCounts[f]}
-                dotClass={meta?.stripeBg}
-              >
-                {f === "all" ? "All" : meta!.label}
-              </FilterPill>
-            );
-          })}
-        </div>
+          );
+        })}
       </div>
 
       {/* Card grid */}
@@ -227,7 +190,7 @@ export function Performances() {
                     "--cat-glow": `rgba(${meta.glowRGB}, 0.4)`,
                   } as React.CSSProperties
                 }
-                className="group relative flex min-h-[18rem] w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
+                className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-silver/15 bg-gradient-to-br from-void-2 to-void-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-silver/30 hover:shadow-[0_30px_70px_-20px_var(--cat-glow)]"
                 aria-label={`Play ${perf.title} on loop from ${perf.start}`}
               >
                 {/* Vertical category stripe */}
@@ -248,20 +211,9 @@ export function Performances() {
                   }}
                 />
 
-                {/* Play button — hover reveal */}
-                <span
-                  aria-hidden
-                  className="absolute bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-silver/40 bg-void/70 text-bone opacity-0 backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:opacity-100"
-                >
-                  <Play
-                    className="h-4 w-4 translate-x-px"
-                    fill="currentColor"
-                  />
-                </span>
-
                 <div className="relative z-10 flex h-full flex-col p-6">
                   {/* Top row — category badge (left) + style badge (right) */}
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center justify-between gap-3">
                     <span
                       className={cn(
                         "flex items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-[0.22em]",
@@ -311,12 +263,25 @@ export function Performances() {
                         )}
                       </div>
                     )}
+                  </div>
 
-                    <div className="mt-4 border-t border-silver/10 pt-3">
-                      <span className="font-editorial text-sm italic text-silver-dim">
+                  {/* Bottom-pinned row — divider + timestamp + play button */}
+                  <div className="mt-auto pt-4">
+                    <div className="border-t border-silver/15" />
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <p className="font-editorial text-xs italic text-silver-dim">
                         {perf.start}
                         <span className="px-1.5 opacity-50">→</span>
                         {perf.end}
+                      </p>
+                      <span
+                        aria-hidden
+                        className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-silver/40 bg-void/70 text-bone opacity-0 backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:opacity-100"
+                      >
+                        <Play
+                          className="h-3.5 w-3.5 translate-x-px"
+                          fill="currentColor"
+                        />
                       </span>
                     </div>
                   </div>
