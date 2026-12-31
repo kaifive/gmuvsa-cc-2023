@@ -2,6 +2,8 @@
 
 A retrospective archive site for the George Mason Vietnamese Student Association's 2023 Culture Show, performed April 1, 2023 at W.T. Woodson High School. The site catalogs the show's scenes and performances, deep-linking each one into timestamps of the full-show YouTube recording so visitors can jump straight to any moment.
 
+**Live:** [gmuvsa-cc-2023.vercel.app](https://gmuvsa-cc-2023.vercel.app)
+
 ## Stack
 
 - **Next.js 16 (App Router)** + **React 19** + **TypeScript**
