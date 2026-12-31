@@ -93,12 +93,18 @@ export function VideoModal({
   // Loop config in a ref so the polling effect can read fresh values without
   // re-attaching the YT player every time props change.
   const loopRef = useRef({ loop, start: start ?? 0, end: end ?? 0 });
-  loopRef.current = { loop, start: start ?? 0, end: end ?? 0 };
-
-  // Re-anchor currentTime when modal opens with a new clip
   useEffect(() => {
-    if (open) setCurrentTime(start ?? 0);
-  }, [open, start]);
+    loopRef.current = { loop, start: start ?? 0, end: end ?? 0 };
+  });
+
+  // Re-anchor currentTime when modal opens with a new clip (adjusted during
+  // render rather than in an effect)
+  const anchor = open ? (start ?? 0) : null;
+  const [prevAnchor, setPrevAnchor] = useState(anchor);
+  if (anchor !== prevAnchor) {
+    setPrevAnchor(anchor);
+    if (anchor !== null) setCurrentTime(anchor);
+  }
 
   // ESC + body scroll lock + autofocus
   useEffect(() => {
@@ -131,7 +137,7 @@ export function VideoModal({
       params.set("origin", window.location.origin);
     }
     return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
-  }, [videoId, start, end]);
+  }, [videoId, start, end, loop]);
 
   // Pre-sort chapter markers by seconds (only when we actually need them)
   const sortedChapters = useMemo(() => {
